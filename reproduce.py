@@ -9,7 +9,12 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PAPER = ROOT / "paper"
+PUBLIC_ASSETS = {
+    "paper/scihelix-paper.pdf",
+    "paper/scihelix-method.pdf",
+    "paper/scihelix-method.png",
+    "paper/accuracy-gains.png",
+}
 REPRO = ROOT / "reproduction"
 DATA = ROOT / "evidence"
 MANIFEST = REPRO / "SHA256SUMS"
@@ -93,9 +98,10 @@ def export():
             "evidence",
             "reproduction",
             "scihelix",
-            PAPER.name,
-        }:
+        } and path.relative_to(ROOT).as_posix() not in PUBLIC_ASSETS:
             raise ValueError(path)
+        if path.suffix.lower() in {".tex", ".sty", ".cls", ".bib", ".bbl", ".bst"}:
+            raise ValueError(f"Manuscript source excluded from the release: {path.name}")
         if secret.search(path.read_bytes()):
             raise ValueError(f"Review local reference in {path.name}")
     with zipfile.ZipFile(
@@ -114,21 +120,20 @@ def main():
         "action",
         nargs="?",
         default="check",
-        choices=("check", "model", "paper", "figures", "native", "restore", "export"),
+        choices=("check", "model", "native", "restore", "export"),
     )
     act = p.parse_args().action
     if act in {"check", "model", "export"}:
         return {"check": check, "model": model, "export": export}[act]()
     if (
-        act in {"native", "restore", "figures"}
+        act in {"native", "restore"}
         and not (ROOT / "local/records.tar.zst").is_file()
     ):
         raise SystemExit(
-            "This command requires the local research data. The public release supports check, model and paper."
+            "This command requires the local research data. The public release supports check, model and export."
         )
-    script = "records.py" if act in {"native", "restore"} else "paper.py"
     subprocess.run(
-        [sys.executable, "-B", str(REPRO / script), act], cwd=ROOT, check=True
+        [sys.executable, "-B", str(REPRO / "records.py"), act], cwd=ROOT, check=True
     )
 
 

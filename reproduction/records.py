@@ -124,7 +124,7 @@ def run(work):
         TRANSFORMERS_OFFLINE="1",
         HF_HOME=str(work / "home/.cache/huggingface"),
     )
-    for item in ["main", "scale", "control", "tables", "models", "evidence"]:
+    for item in ["main", "scale", "control", "models", "evidence"]:
         subprocess.run(
             [sys.executable, "-B", str(BASE / "reproduction/native.py"), item],
             cwd=work,

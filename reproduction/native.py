@@ -152,8 +152,6 @@ elif mode == "control":
     assert scope["out"] == json.loads((r.parent / "verified.json").read_text())
     assert scope["z"].to_csv() == (r.parent / "grades.csv").read_text()
     print("All nine routing policies agree with the separate 728-task control.")
-elif mode == "tables":
-    exec(compile((base / "reproduction/tables.py").read_text(), "tables.py", "exec"))
 elif mode == "models":
     import hashlib
 

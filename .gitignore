@@ -7,6 +7,16 @@
 !/evidence/
 !/scihelix/
 !/paper/
+/paper/*
+!/paper/scihelix-paper.pdf
+!/paper/scihelix-method.pdf
+!/paper/scihelix-method.png
+!/paper/accuracy-gains.png
+**/*.tex
+**/*.bib
+**/*.bst
+**/*.sty
+**/*.cls
 **/.DS_Store
 **/.env
 **/.env.*
