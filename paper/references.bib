@@ -1,0 +1,573 @@
+@inproceedings{
+bragg2026astabench,
+title={{AstaBench}: Rigorous Benchmarking of {AI} Agents with a Scientific Research Suite},
+author={Jonathan Bragg and Mike D'Arcy and Nishant Balepur and Dan Bareket and Bhavana Dalvi and Sergey Feldman and Dany Haddad and Jena D. Hwang and Peter Jansen and Varsha Kishore and Bodhisattwa Prasad Majumder and Aakanksha Naik and Sigal Rahamimov and Kyle Richardson and Amanpreet Singh and Harshit Surana and Aryeh Tiktinsky and Rosni Vasu and Guy Wiener and Chloe Anastasiades and Stefan Candra and Jason Dunkelberger and Dan Emery and Rob Evans and Malachi Hamada and Regan Huff and Rodney Kinney and Matt Latzke and Jaron Lochner and Ruben Lozano-Aguilera and Cecile Nguyen and Smita Rao and Amber Tanaka and Brooke Vlahos and Peter Clark and Doug Downey and Yoav Goldberg and Ashish Sabharwal and Daniel S. Weld},
+booktitle={The Fourteenth International Conference on Learning Representations},
+year={2026},
+url={https://openreview.net/forum?id=M7TNf5J26u}
+}
+
+@InProceedings{pmlr-v306-shen26aa,
+  title = 	 {{S}ci{A}gent{G}ym: Benchmarking Multi-Step Scientific Tool-Use in {LLM} Agents},
+  author =       {Shen, Yujiong and Yang, Yajie and Xi, Zhiheng and Hu, Binze and Sha, Huayu and Peng, Qiyuan and Zhang, Jiazheng and Shang, Junlin and Huang, Jixuan and Fan, Yutao and Tong, Jingqi and Zhang, Ming and Dou, Shihan and Yin, Zhenfei and Ma, Xingjun and Bai, Lei and Gui, Tao and Zhang, Qi and Huang, Xuanjing and Jiang, Yu-Gang},
+  booktitle = 	 {Proceedings of the 43rd International Conference on Machine Learning},
+  pages = 	 {111430--111454},
+  year = 	 {2026},
+  editor = 	 {Zhang, Tong and Dudik, Miroslav and Jaggi, Martin and Agarwal, Alekh and Li, Sharon and Schuurmans, Dale and Zhu, Jerry and Berkenkamp, Felix and Dong, Hanze and Bietti, Alberto},
+  volume = 	 {306},
+  series = 	 {Proceedings of Machine Learning Research},
+  month = 	 {06--11 Jul},
+  publisher =    {PMLR},
+  pdf = 	 {https://raw.githubusercontent.com/mlresearch/v306/main/assets/shen26aa/shen26aa.pdf},
+  url = 	 {https://proceedings.mlr.press/v306/shen26aa.html},
+  abstract = 	 {Scientific reasoning inherently demands integrating sophisticated toolkits to navigate domain-specific knowledge. Yet, current benchmarks largely overlook agents’ ability to orchestrate tools for such rigorous workflows. To bridge this gap, we introduce <b>SciAgentGym</b>, a scalable interactive environment featuring 1,780 domain-specific tools across four natural science disciplines, supported by a robust execution infrastructure. Complementing this, we present <b>SciAgentBench</b>, a tiered evaluation suite designed to stress-test agentic capabilities from elementary actions to long-horizon workflows. Our evaluation identifies a critical bottleneck: state-of-the-art models still struggle with complex scientific tool-use, and their performance degrades substantially as interaction horizons extend. To address this, we propose <b>SciForge</b>, a data synthesis method that models the tool action space as a dependency graph to generate logic-aware training trajectories. By fine-tuning on these trajectories, our SciAgent-8B outperforms the significantly larger Qwen3-VL-235B-Instruct while exhibiting positive cross-domain transfer of scientific tool-use capabilities. These results underscore the promising potential of next-generation autonomous scientific agents.}
+}
+
+@inproceedings{
+liu2026reftool,
+title={{RefTool}: Reference-Guided Tool Creation for Knowledge-Intensive Reasoning},
+author={Xiao Liu and Da Yin and Zirui Wu and Yansong Feng},
+booktitle={The Fourteenth International Conference on Learning Representations},
+year={2026},
+url={https://openreview.net/forum?id=mgTjEVzyXu}
+}
+
+@inproceedings{pmlr-v267-chen25an,
+  title = {{C-3PO}: Compact Plug-and-Play Proxy Optimization to Achieve Human-like Retrieval-Augmented Generation},
+  author = {Chen, Guoxin and Liao, Minpeng and Yu, Peiying and Wang, Dingmin and Qiao, Zile and Yang, Chao and Zhao, Xin and Fan, Kai},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
+  series = {Proceedings of Machine Learning Research},
+  volume = {267},
+  pages = {8530--8551},
+  publisher = {PMLR},
+  year = {2025},
+  url = {https://proceedings.mlr.press/v267/chen25an.html}
+}
+
+@inproceedings{lee-etal-2025-shifting,
+    title = "Shifting from Ranking to Set Selection for Retrieval Augmented Generation",
+    author = "Lee, Dahyun  and
+      Jo, Yongrae  and
+      Park, Haeju  and
+      Lee, Moontae",
+    editor = "Che, Wanxiang  and
+      Nabende, Joyce  and
+      Shutova, Ekaterina  and
+      Pilehvar, Mohammad Taher",
+    booktitle = "Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)",
+    month = jul,
+    year = "2025",
+    address = "Vienna, Austria",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2025.acl-long.861/",
+    doi = "10.18653/v1/2025.acl-long.861",
+    pages = "17606--17619",
+    ISBN = "979-8-89176-251-0",
+    abstract = "Retrieval in Retrieval-Augmented Generation (RAG) must ensure that retrieved passages are not only individually relevant but also collectively form a comprehensive set.Existing approaches primarily rerank top-$k$ passages based on their individual relevance, often failing to meet the information needs of complex queries in multi-hop question answering.In this work, we propose a set-wise passage selection approach and introduce SetR, which explicitly identifies the information requirements of a query through Chain-of-Thought reasoning and selects an optimal set of passages that collectively satisfy those requirements.Experiments on multi-hop RAG benchmarks show that SetR outperforms both proprietary LLM-based rerankers and open-source baselines in terms of answer correctness and retrieval quality, providing an effective and efficient alternative to traditional rerankers in RAG systems.The code is available at \url{https://github.com/LGAI-Research/SetR}"
+}
+@inproceedings{liu-etal-2026-graph-skills,
+    title = "{Graph-of-Skills}: Dependency-Aware Structural Retrieval for Massive Agent Skills",
+    author = "Liu, Dawei  and
+      Li, Zongxia  and
+      Du, Hongyang  and
+      Wu, Xiyang  and
+      Gui, Shihang  and
+      Kuang, Yongbei  and
+      Sun, Lichao",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Junyi Jessy  and
+      Elliott, Desmond",
+    booktitle = "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.emnlp-main.2614/",
+    doi = "10.18653/2026.emnlp-main.2614",
+    pages = "59381--59408",
+    ISBN = "979-8-89176-459-0",
+    abstract = "As LLM agents act across personal applications, web browsers, and other interfaces, their reusable skill libraries can scale to thousands of skills. This scale introduces two challenges. First, loading the full library saturates the context window, driving up token costs, hallucination, and latency. Second, semantic retrieval surfaces topically relevant skills but can miss upstream and downstream prerequisite skills, creating a prerequisite gap that leaves the retrieved bundle insufficient for execution. We present Graph-of-Skills (GoS), an inference-time structural retrieval layer for large skill libraries. GoS constructs an executable skill graph offline from skill packages, then retrieves a bounded, dependency-aware bundle through hybrid semantic-lexical seeding, reverse-aware Personalized PageRank, and context-budgeted hydration. Across SkillsBench and ALFWorld, with three model families (Claude Sonnet 4.5, MiniMax M2.7, and GPT-5.2 Codex), GoS attains the highest average reward in all six model-benchmark blocks, at a fraction of the token cost of loading the full library. On SkillsBench with GPT-5.2 Codex it raises average reward by 7.0 absolute points over full skill loading, a 25.6{\%} relative gain, while cutting total tokens by 56.7{\%}. Ablations isolate the mechanism: replacing reverse traversal with forward propagation costs 9.1 reward points, a larger loss than removing the graph altogether. The gain thus comes from traversing dependencies backwards, not from graph diffusion as such. A budget-matched retrieval study holding seeding, reranking, hydration, and context budget fixed reproduces the same ordering, with dependency-pair co-recovery falling from 0.654 to 0.362. Code is available at https://github.com/davidliuk/graph-of-skills."
+}
+
+@inproceedings{
+shim2026beyond,
+title={Beyond {RAG} vs. Long-Context: Learning Distraction-Aware Retrieval for Efficient Knowledge Grounding},
+author={Seongwoong Shim and Myunsoo Kim and Jae Hyeon Cho and Byung-Jun Lee},
+booktitle={The Fourteenth International Conference on Learning Representations},
+year={2026},
+url={https://openreview.net/forum?id=c8CZWLy4T4}
+}
+
+@InProceedings{pmlr-v267-gutierrez25a,
+  title = 	 {From {RAG} to Memory: Non-Parametric Continual Learning for Large Language Models},
+  author =       {Guti\'{e}rrez, Bernal Jim\'{e}nez and Shu, Yiheng and Qi, Weijian and Zhou, Sizhe and Su, Yu},
+  booktitle = 	 {Proceedings of the 42nd International Conference on Machine Learning},
+  pages = 	 {21497--21515},
+  year = 	 {2025},
+  editor = 	 {Singh, Aarti and Fazel, Maryam and Hsu, Daniel and Lacoste-Julien, Simon and Berkenkamp, Felix and Maharaj, Tegan and Wagstaff, Kiri and Zhu, Jerry},
+  volume = 	 {267},
+  series = 	 {Proceedings of Machine Learning Research},
+  month = 	 {13--19 Jul},
+  publisher =    {PMLR},
+  pdf = 	 {https://raw.githubusercontent.com/mlresearch/v267/main/assets/gutierrez25a/gutierrez25a.pdf},
+  url = 	 {https://proceedings.mlr.press/v267/gutierrez25a.html},
+  abstract = 	 {Our ability to continuously acquire, organize, and leverage knowledge is a key feature of human intelligence that AI systems must approximate to unlock their full potential. Given the challenges in continual learning with large language models (LLMs), retrieval-augmented generation (RAG) has become the dominant way to introduce new information. However, its reliance on vector retrieval hinders its ability to mimic the dynamic and interconnected nature of human long-term memory. Recent RAG approaches augment vector embeddings with various structures like knowledge graphs to address some of these gaps, namely sense-making and associativity. However, their performance on more basic factual memory tasks drops considerably below standard RAG. We address this unintended deterioration and propose HippoRAG 2, a framework that outperforms standard RAG comprehensively on factual, sense-making, and associative memory tasks. HippoRAG 2 builds upon the Personalized PageRank algorithm used in HippoRAG and enhances it with deeper passage integration and more effective online use of an LLM. This combination pushes this RAG system closer to the effectiveness of human long-term memory, achieving a 7% improvement in associative memory tasks over the state-of-the-art embedding model while also exhibiting superior factual knowledge and sense-making memory capabilities. This work paves the way for non-parametric continual learning for LLMs. Code and data are available at https://github.com/OSU-NLP-Group/HippoRAG.}
+}
+
+@article{yao2027urag,
+  author = {Yao, Guohui and Tang, Ying and Wu, Haiming and Cao, Jingxu and Sui, Yi and Song, Dawei and Ji, Songkun},
+  title = {{U-RAG}: Utility-aware retrieval-augmented generation via marginal gain modeling},
+  journal = {Information Processing \& Management},
+  volume = {64},
+  number = {2},
+  pages = {105186},
+  year = {2027},
+  doi = {10.1016/j.ipm.2026.105186},
+  url = {https://doi.org/10.1016/j.ipm.2026.105186}
+}
+
+@article{GENTNER1983155,
+title = {Structure-mapping: A theoretical framework for analogy},
+journal = {Cognitive Science},
+volume = {7},
+number = {2},
+pages = {155--170},
+year = {1983},
+issn = {0364-0213},
+doi = {10.1207/s15516709cog0702_3},
+url = {https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog0702_3},
+author = {Dedre Gentner},
+abstract = {A theory of analogy must describe how the meaning of an analogy is derived from the meanings of its parts. In the structure-mapping theory, the interpretation rules are characterized as implicit rules for mapping knowledge about a base domain into a target domain. Two important features of the theory are (a) the rules depend only on syntactic properties of the knowledge representation, and not on the specific content of the domains; and (b) the theoretical framework allows analogies to be distinguished cleanly from literal similarity statements, applications of abstractions, and other kinds of comparisons. Two mapping principles are described: (a) Relations between objects, rather than attributes of objects, are mapped from base to target; and (b) The particular relations mapped are determined by systematicity, as defined by the existence of higher-order relations.}
+}
+
+@InProceedings{pmlr-v235-wang24z,
+  title = 	 {{S}ci{B}ench: Evaluating College-Level Scientific Problem-Solving Abilities of Large Language Models},
+  author =       {Wang, Xiaoxuan and Hu, Ziniu and Lu, Pan and Zhu, Yanqiao and Zhang, Jieyu and Subramaniam, Satyen and Loomba, Arjun R and Zhang, Shichang and Sun, Yizhou and Wang, Wei},
+  booktitle = 	 {Proceedings of the 41st International Conference on Machine Learning},
+  pages = 	 {50622--50649},
+  year = 	 {2024},
+  editor = 	 {Salakhutdinov, Ruslan and Kolter, Zico and Heller, Katherine and Weller, Adrian and Oliver, Nuria and Scarlett, Jonathan and Berkenkamp, Felix},
+  volume = 	 {235},
+  series = 	 {Proceedings of Machine Learning Research},
+  month = 	 {21--27 Jul},
+  publisher =    {PMLR},
+  pdf = 	 {https://raw.githubusercontent.com/mlresearch/v235/main/assets/wang24z/wang24z.pdf},
+  url = 	 {https://proceedings.mlr.press/v235/wang24z.html},
+  abstract = 	 {Most existing Large Language Model (LLM) benchmarks on scientific problem reasoning focus on problems grounded in high-school subjects and are confined to elementary algebraic operations. To systematically examine the reasoning capabilities required for solving complex scientific problems, we introduce an expansive benchmark suite SciBench for LLMs. SciBench contains a carefully curated dataset featuring a range of collegiate-level scientific problems from mathematics, chemistry, and physics domains. Based on the dataset, we conduct an in-depth benchmarking study of representative open-source and proprietary LLMs with various prompting strategies. The results reveal that current LLMs fall short of delivering satisfactory performance, with the best overall score of merely 43.22%. Furthermore, through a detailed user study, we categorize the errors made by LLMs into ten problem-solving abilities. Our analysis indicates that no single prompting strategy significantly outperforms the others and some strategies that demonstrate improvements in certain problem-solving skills could result in declines in other skills. We envision that SciBench will catalyze further developments in the reasoning abilities of LLMs, thereby ultimately contributing to scientific research and discovery.}
+}
+
+@InProceedings{pmlr-v202-lai23b,
+  title = 	 {{DS}-1000: A Natural and Reliable Benchmark for Data Science Code Generation},
+  author =       {Lai, Yuhang and Li, Chengxi and Wang, Yiming and Zhang, Tianyi and Zhong, Ruiqi and Zettlemoyer, Luke and Yih, Wen-Tau and Fried, Daniel and Wang, Sida and Yu, Tao},
+  booktitle = 	 {Proceedings of the 40th International Conference on Machine Learning},
+  pages = 	 {18319--18345},
+  year = 	 {2023},
+  editor = 	 {Krause, Andreas and Brunskill, Emma and Cho, Kyunghyun and Engelhardt, Barbara and Sabato, Sivan and Scarlett, Jonathan},
+  volume = 	 {202},
+  series = 	 {Proceedings of Machine Learning Research},
+  month = 	 {23--29 Jul},
+  publisher =    {PMLR},
+  pdf = 	 {https://proceedings.mlr.press/v202/lai23b/lai23b.pdf},
+  url = 	 {https://proceedings.mlr.press/v202/lai23b.html},
+  abstract = 	 {We introduce DS-1000, a code generation benchmark with a thousand data science problems spanning seven Python libraries, such as Numpy and Pandas. Compared to prior works, DS-1000 incorporates three core features. First, our problems reflect diverse, realistic, and practical use cases since we collected them from StackOverflow. Second, our automatic evaluation is highly specific (reliable) – across all Codex-002-predicted solutions that our evaluation accepts, only 1.8% of them are incorrect; we achieve this with multi-criteria metrics, checking both functional correctness by running test cases and surface-form constraints by restricting API usages or keywords. Finally, we proactively defend against memorization by slightly modifying our problems to be different from the original StackOverflow source; consequently, models cannot answer them correctly by memorizing the solutions from pre-training. The current best public system (Codex-002) achieves 43.3% accuracy, leaving ample room for improvement. We release our benchmark at https://ds1000-code-gen.github.io.}
+}
+
+@inproceedings{
+xiao2026geommbench,
+title={{GeoMMBench} and {GeoMMAgent}: Toward Expert-Level Multimodal Intelligence in Geoscience and Remote Sensing},
+author={Aoran Xiao and Shihao Cheng and Yonghao Xu and Yexian Ren and Hongruixuan Chen and Naoto Yokoya},
+booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+year={2026},
+pages={34843--34853},
+url={https://dblp.uni-trier.de/rec/conf/cvpr/XiaoCXRCY26.html}
+}
+
+@inproceedings{
+khandekar2024medcalcbench,
+title={{MedCalc-Bench}: Evaluating Large Language Models for Medical Calculations},
+author={Nikhil Khandekar and Qiao Jin and Guangzhi Xiong and Soren Dunn and Serina S. Applebaum and Zain Anwar and Maame Sarfo-Gyamfi and Conrad W. Safranek and Abid A. Anwar and Andrew Zhang and Aidan Gilson and Maxwell B. Singer and Amisha Dave and Andrew Taylor and Aidong Zhang and Qingyu Chen and Zhiyong Lu},
+booktitle={Advances in Neural Information Processing Systems},
+volume={37},
+pages={84730--84745},
+year={2024},
+doi={10.52202/079017-2690},
+url={https://doi.org/10.52202/079017-2690}
+}
+
+@inproceedings{
+yao2023react,
+title={{ReAct}: Synergizing Reasoning and Acting in Language Models},
+author={Shunyu Yao and Jeffrey Zhao and Dian Yu and Nan Du and Izhak Shafran and Karthik Narasimhan and Yuan Cao},
+booktitle={The Eleventh International Conference on Learning Representations},
+year={2023},
+url={https://openreview.net/forum?id=WE_vluYUL-X}
+}
+
+@article{ding2025scitoolagent,
+  title={{SciToolAgent}: a knowledge-graph-driven scientific agent for multitool integration},
+  author={Ding, Keyan and Yu, Jing and Huang, Junjie and Yang, Yuchen and Zhang, Qiang and Chen, Huajun},
+  journal={Nature Computational Science},
+  volume={5},
+  number={10},
+  pages={962--972},
+  year={2025},
+  doi={10.1038/s43588-025-00849-y},
+  url={https://www.nature.com/articles/s43588-025-00849-y}
+}
+
+@inproceedings{wolflein-etal-2025-llm,
+    title = "{LLM} Agents Making Agent Tools",
+    author = {W{\"o}lflein, Georg  and
+      Ferber, Dyke  and
+      Truhn, Daniel  and
+      Arandjelovi{\'c}, Ognjen  and
+      Kather, Jakob Nikolas},
+    editor = "Che, Wanxiang  and
+      Nabende, Joyce  and
+      Shutova, Ekaterina  and
+      Pilehvar, Mohammad Taher",
+    booktitle = "Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)",
+    month = jul,
+    year = "2025",
+    address = "Vienna, Austria",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2025.acl-long.1266/",
+    doi = "10.18653/v1/2025.acl-long.1266",
+    pages = "26092--26130",
+    ISBN = "979-8-89176-251-0",
+    abstract = "Tool use has turned large language models (LLMs) into powerful agents that can perform complex multi-step tasks by dynamically utilising external software components. However, these tools must be implemented in advance by human developers, hindering the applicability of LLM agents in domains demanding large numbers of highly specialised tools, like in life sciences and medicine. Motivated by the growing trend of scientific studies accompanied by public code repositories, we propose ToolMaker, an agentic framework that autonomously transforms papers with code into LLM-compatible tools. Given a GitHub URL and short task description, ToolMaker autonomously installs dependencies and generates code to perform the task, using a closed-loop self-correction mechanism for debugging. To evaluate our approach, we introduce a benchmark comprising 15 complex computational tasks spanning various domains with over 100 unit tests to assess correctness and robustness. Our method correctly implements 80{\%} of the tasks, substantially outperforming current state-of-the-art software engineering agents. ToolMaker therefore is a step towards fully autonomous agent-based scientific workflows."
+}
+
+@article{miao2026reimagining,
+  title={Reimagining research papers as interactive and reliable {AI} agents},
+  author={Miao, Jiacheng and Davis, Joe R and Zhang, Yaohui and Pritchard, Jonathan K and Zou, James},
+  journal={Nature},
+  volume={658},
+  number={8138},
+  pages={1272--1280},
+  year={2026},
+  doi={10.1038/s41586-026-11044-y},
+  url={https://www.nature.com/articles/s41586-026-11044-y}
+}
+
+@inproceedings{
+du2026infomosaicbench,
+title={{InfoMosaic-Bench}: Evaluating Multi-Source Information Seeking in Tool-Augmented Agents},
+author={Yaxin Du and Yuanshuo Zhang and Xiyuan Yang and Yifan Zhou and Cheng Wang and Gongyi Zou and Xianghe Pang and Wenhao Wang and Menglan Chen and Shuo Tang and Siheng Chen},
+booktitle={The Fourteenth International Conference on Learning Representations},
+year={2026},
+url={https://openreview.net/forum?id=AhQFDBBIRZ}
+}
+
+@inproceedings{gao-etal-2023-precise,
+    title = "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+    author = "Gao, Luyu  and
+      Ma, Xueguang  and
+      Lin, Jimmy  and
+      Callan, Jamie",
+    editor = "Rogers, Anna  and
+      Boyd-Graber, Jordan  and
+      Okazaki, Naoaki",
+    booktitle = "Proceedings of the 61st Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)",
+    month = jul,
+    year = "2023",
+    address = "Toronto, Canada",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2023.acl-long.99/",
+    doi = "10.18653/v1/2023.acl-long.99",
+    pages = "1762--1777",
+    abstract = "While dense retrieval has been shown to be effective and efficient across tasks and languages, it remains difficult to create effective fully zero-shot dense retrieval systems when no relevance labels are available. In this paper, we recognize the difficulty of zero-shot learning and encoding relevance. Instead, we propose to pivot through Hypothetical Document Embeddings (HyDE). Given a query, HyDE first zero-shot prompts an instruction-following language model (e.g., InstructGPT) to generate a hypothetical document. The document captures relevance patterns but is ``fake'' and may contain hallucinations. Then, an unsupervised contrastively learned encoder (e.g., Contriever) encodes the document into an embedding vector. This vector identifies a neighborhood in the corpus embedding space, from which similar real documents are retrieved based on vector similarity. This second step grounds the generated document to the actual corpus, with the encoder{'}s dense bottleneck filtering out the hallucinations. Our experiments show that HyDE significantly outperforms the state-of-the-art unsupervised dense retriever Contriever and shows strong performance comparable to fine-tuned retrievers across various tasks (e.g. web search, QA, fact verification) and in non-English languages (e.g., sw, ko, ja, bn)."
+}
+
+@inproceedings{sun-etal-2023-chatgpt,
+    title = "Is {C}hat{GPT} Good at Search? Investigating Large Language Models as Re-Ranking Agents",
+    author = "Sun, Weiwei  and
+      Yan, Lingyong  and
+      Ma, Xinyu  and
+      Wang, Shuaiqiang  and
+      Ren, Pengjie  and
+      Chen, Zhumin  and
+      Yin, Dawei  and
+      Ren, Zhaochun",
+    editor = "Bouamor, Houda  and
+      Pino, Juan  and
+      Bali, Kalika",
+    booktitle = "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+    month = dec,
+    year = "2023",
+    address = "Singapore",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2023.emnlp-main.923/",
+    doi = "10.18653/v1/2023.emnlp-main.923",
+    pages = "14918--14937",
+    abstract = "Large Language Models (LLMs) have demonstrated remarkable zero-shot generalization across various language-related tasks, including search engines. However, existing work utilizes the generative ability of LLMs for Information Retrieval (IR) rather than direct passage ranking. The discrepancy between the pre-training objectives of LLMs and the ranking objective poses another challenge. In this paper, we first investigate generative LLMs such as ChatGPT and GPT-4 for relevance ranking in IR. Surprisingly, our experiments reveal that properly instructed LLMs can deliver competitive, even superior results to state-of-the-art supervised methods on popular IR benchmarks. Furthermore, to address concerns about data contamination of LLMs, we collect a new test set called NovelEval, based on the latest knowledge and aiming to verify the model{'}s ability to rank unknown knowledge. Finally, to improve efficiency in real-world applications, we delve into the potential for distilling the ranking capabilities of ChatGPT into small specialized models using a permutation distillation scheme. Our evaluation results turn out that a distilled 440M model outperforms a 3B supervised model on the BEIR benchmark. The code to reproduce our results is available at www.github.com/sunnweiwei/RankGPT."
+}
+
+@inproceedings{
+zhang2025sirerag,
+title={{SiReRAG}: Indexing Similar and Related Information for Multihop Reasoning},
+author={Nan Zhang and Prafulla Kumar Choubey and Alexander Fabbri and Gabriel Bernadett-Shapiro and Rui Zhang and Prasenjit Mitra and Caiming Xiong and Chien-Sheng Wu},
+booktitle={The Thirteenth International Conference on Learning Representations},
+year={2025},
+url={https://openreview.net/forum?id=yp95goUAT1}
+}
+
+@inproceedings{
+xu2024recomp,
+title={{RECOMP}: Improving Retrieval-Augmented {LM}s with Context Compression and Selective Augmentation},
+author={Fangyuan Xu and Weijia Shi and Eunsol Choi},
+booktitle={The Twelfth International Conference on Learning Representations},
+year={2024},
+url={https://openreview.net/forum?id=mlJLVigNHp}
+}
+
+@inproceedings{
+chirkova2025provence,
+title={Provence: efficient and robust context pruning for retrieval-augmented generation},
+author={Nadezhda Chirkova and Thibault Formal and Vassilina Nikoulina and St{\'e}phane Clinchant},
+booktitle={The Thirteenth International Conference on Learning Representations},
+year={2025},
+url={https://openreview.net/forum?id=TDy5Ih78b4}
+}
+
+@inproceedings{
+chen2026gtool,
+title={{GTool}: Graph Enhanced Tool Planning with Large Language Model},
+author={Wenjie Chen and Di Yao and Wenbin Li and Xuying Meng and Chang Gong and Jingping Bi},
+booktitle={The Fourteenth International Conference on Learning Representations},
+year={2026},
+url={https://openreview.net/forum?id=bn47cqGQ7l}
+}
+
+@inproceedings{
+yang2026tooltree,
+title={{ToolTree}: Efficient {LLM} Agent Tool Planning via Dual-Feedback Monte Carlo Tree Search and Bidirectional Pruning},
+author={Shuo Yang and Soyeon Caren Han and Yihao Ding and Shuhe Wang and Eduard Hovy},
+booktitle={The Fourteenth International Conference on Learning Representations},
+year={2026},
+url={https://proceedings.iclr.cc/paper_files/paper/2026/file/3428db291b383208dce69ed572f2b437-Paper-Conference.pdf}
+}
+
+@inproceedings{
+zeng2026group,
+title={{Group of Skills}: Group-Structured Skill Retrieval for Agent Skill Libraries},
+author={Kun Zeng and Yu Huo and Siyu Zhang and Haoyue Liu and Yuecheng Zhuo and Zi Ye and Yuquan Lu and Junhao Wen and Xiaoying Tang},
+booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+year={2026},
+url={https://openreview.net/forum?id=MmJBYf16Bn}
+}
+
+@inproceedings{wang-etal-2026-r3,
+    title = "$R^3$: End-to-End Reasoning-based Planning for Multi-step Retrosynthesis via Reinforcement Learning",
+    author = "Wang, YiFei  and
+      Pei, Qizhi  and
+      Feng, Jiangtao  and
+      Shi, Yuntian  and
+      Duan, Yi  and
+      Wang, Lihao  and
+      Bai, Lei  and
+      Wu, Lijun  and
+      Ma, Wei-Ying  and
+      Zhou, Hao",
+    editor = "Liakata, Maria  and
+      Moreira, Viviane P.  and
+      Zhang, Jiajun  and
+      Jurgens, David",
+    booktitle = "Proceedings of the 64th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)",
+    month = jul,
+    year = "2026",
+    address = "San Diego, California, United States",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.acl-long.1745/",
+    doi = "10.18653/v1/2026.acl-long.1745",
+    pages = "37618--37632",
+    ISBN = "979-8-89176-390-6",
+    abstract = "Multi-step retrosynthetic planning is a fundamental challenge in organic chemistry, traditionally modeled as a combinatorial search problem guided by single-step prediction models. However, this search-centric paradigm often disconnects from the explicit chemical reasoning processes employed by human experts. In this paper, we propose $R^3$ (Reinforced Reasoning Retrosynthesis), a novel framework that reformulates this task as end-to-end generative reasoning. Instead of traversing a search tree, $R^3$ simulates the problem-solving logic of chemists to directly generate complete synthetic pathways. To achieve this, we initialize the model with domain knowledge and employ end-to-end Reinforcement Learning (RL) to optimize the entire planning policy. Experimental results on Retrobench show that $R^3$ achieves a state-of-the-art Top-1 accuracy of 43.7{\%}, demonstrating that generative reasoning offers a superior alternative to traditional search algorithms in solving complex retrosynthetic problems."
+}
+
+@inproceedings{
+zhiren2026xdomainbench,
+title={{XDomainBench}: Diagnosing Reasoning Collapse in High-Dimensional Scientific Knowledge Composition},
+author={Gong, Zhiren and Wu, Tiantong and Zhang, Jiaming and Zhang, Fuyao and Wang, Che and Hao, Yurong and Hou, Yikun and Ping, Foo and Zhao, Yilei and Huang, Fei and Yuen, Chau and Lim, Wei Yang Bryan},
+booktitle={Proceedings of the 43rd International Conference on Machine Learning},
+volume={306},
+series={Proceedings of Machine Learning Research},
+pages={164145--164185},
+publisher={PMLR},
+year={2026},
+url={https://proceedings.mlr.press/v306/zhiren26b.html}
+}
+
+@inproceedings{guo-etal-2026-beyond-static,
+    title = "Beyond Static Retrieval: Opportunities and Pitfalls of Iterative Retrieval in {G}raph{RAG}",
+    author = "Guo, Kai  and
+      Dai, Xinnan  and
+      Zeng, Shenglai  and
+      Shomer, Harry  and
+      Han, Haoyu  and
+      Wang, Yu  and
+      Liu, Hui",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Junyi Jessy  and
+      Elliott, Desmond",
+    booktitle = "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.emnlp-main.1897/",
+    doi = "10.18653/2026.emnlp-main.1897",
+    pages = "43249--43271",
+    ISBN = "979-8-89176-459-0",
+    abstract = "Graph-based RAG (GraphRAG) leverages entity{--}relation graphs to support multi-hop reasoning, but most systems still rely on static retrieval. When crucial evidence, especially bridge documents that connect disjoint entities, is absent, reasoning collapses and hallucinations persist. Iterative retrieval, which performs multiple rounds of evidence selection, has emerged as a promising alternative, yet its role within GraphRAG remains poorly understood. We present the first systematic study of iterative retrieval in GraphRAG by analyzing how different strategies interact with graph-based backbones and investigating when they are effective. Our findings reveal both opportunities and pitfalls which together highlight a central bottleneck, namely that GraphRAG{'}s effectiveness depends not only on recall but also on whether bridge evidence is consistently promoted into leading positions where it can support reasoning chains. To address this limitation, we propose \textit{Bridge-Guided Dual-Thought-based Retrieval (BDTR)}, a simple yet effective framework that generates complementary thoughts and leverages reasoning chains to recalibrate rankings and bring bridge evidence into leading positions. BDTR achieves consistent improvements across diverse GraphRAG settings and provides guidance for the design of future GraphRAG systems. Our code is available at \url{https://github.com/KaiGuo20/BDTR}."
+}
+
+@inproceedings{amiraz-etal-2025-distracting,
+    title = "The Distracting Effect: Understanding Irrelevant Passages in {RAG}",
+    author = "Amiraz, Chen  and
+      Cuconasu, Florin  and
+      Filice, Simone  and
+      Karnin, Zohar",
+    editor = "Che, Wanxiang  and
+      Nabende, Joyce  and
+      Shutova, Ekaterina  and
+      Pilehvar, Mohammad Taher",
+    booktitle = "Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)",
+    month = jul,
+    year = "2025",
+    address = "Vienna, Austria",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2025.acl-long.892/",
+    doi = "10.18653/v1/2025.acl-long.892",
+    pages = "18228--18258",
+    ISBN = "979-8-89176-251-0",
+    abstract = "A well-known issue with Retrieval Augmented Generation (RAG) is that retrieved passages that are irrelevant to the query sometimes distract the answer-generating LLM, causing it to provide an incorrect response. In this paper, we shed light on this core issue and formulate the distracting effect of a passage w.r.t. a query (and an LLM). We provide a quantifiable measure of the distracting effect of a passage and demonstrate its robustness across LLMs. Our research introduces novel methods for identifying and using hard distracting passages to improve RAG systems. By fine-tuning LLMs with these carefully selected distracting passages, we achieve up to a 7.5{\%} increase in answering accuracy compared to counterparts fine-tuned on conventional RAG datasets. Our contribution is two-fold: first, we move beyond the simple binary classification of irrelevant passages as either completely unrelated vs. distracting, and second, we develop and analyze multiple methods for finding hard distracting passages. To our knowledge, no other research has provided such a comprehensive framework for identifying and utilizing hard distracting passages."
+}
+
+@inproceedings{10.24963/ijcai.2026/649,
+author = {Li, Yansi and Zhang, Zhuosheng},
+title = {{DiG-Plan}: Mitigating Early Commitment for Tool-Graph Planning via Diffusion Guidance},
+year = {2026},
+isbn = {978-1-956792-09-6},
+url = {https://www.ijcai.org/proceedings/2026/649},
+doi = {10.24963/ijcai.2026/649},
+abstract = {Generating executable tool plans requires selecting appropriate subsets from tool libraries, a combinatorial search problem with an exponentially large solution space. However, we identify a critical misalignment in predominant approaches: standard autoregressive (AR) decoding suffers from early commitment, where initial token choices rigidly constrain the search trajectory. A controlled study shows that masked denoising raises Pass@10 solution coverage from 0.320 to 0.943 over AR sampling under matched compute. Motivated by this, we propose DiG-Plan, a framework that decouples combinatorial exploration from structural refinement. DiG-Plan employs a diffusion-based proposer to generate diverse tool sets via iterative refinement, followed by an AR refiner for dependency prediction. On TaskBench, DiG-Plan improves over AR baselines by a 10\% relative margin, with the largest gains on complex compositional tasks; API-Bank results show that the propose-refine-select design remains effective across domains. Code is available at https://github.com/puddingyeah/DiG-Plan.},
+booktitle = {Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence},
+pages = {5828--5836},
+editor = {Calvanese, Diego},
+publisher = {International Joint Conferences on Artificial Intelligence Organization},
+location = {Bremen, Germany},
+series = {IJCAI '26}
+}
+
+@article{robertson2009bm25,
+  author  = {Robertson, Stephen and Zaragoza, Hugo},
+  title   = {The Probabilistic Relevance Framework: {BM25} and Beyond},
+  journal = {Foundations and Trends in Information Retrieval},
+  year    = {2009},
+  volume  = {3},
+  number  = {4},
+  pages   = {333--389},
+  doi     = {10.1561/1500000019},
+  url     = {https://doi.org/10.1561/1500000019}
+}
+
+@inproceedings{abdallah2026llmretrievers,
+  author    = {Abdallah, Abdelrahman and Holdcroft, Jamie and Ali, Mohammed and Jatowt, Adam},
+  title     = {Are {LLM}-Based Retrievers Worth Their Cost? An Empirical Study of Efficiency, Robustness, and Reasoning Overhead},
+  booktitle = {Proceedings of the 49th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  year      = {2026},
+  pages     = {2790--2800},
+  publisher = {ACM},
+  doi       = {10.1145/3805712.3808566},
+  url       = {https://doi.org/10.1145/3805712.3808566}
+}
+
+@inproceedings{cormack2009rrf,
+  author    = {Cormack, Gordon V. and Clarke, Charles L. A. and B{\"u}ttcher, Stefan},
+  title     = {Reciprocal Rank Fusion Outperforms {Condorcet} and Individual Rank Learning Methods},
+  booktitle = {Proceedings of the 32nd International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  year      = {2009},
+  pages     = {758--759},
+  doi       = {10.1145/1571941.1572114},
+  url       = {https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf}
+}
+
+@article{bruch2024hybridfusion,
+  author  = {Bruch, Sebastian and Gai, Siyu and Ingber, Amir},
+  title   = {An Analysis of Fusion Functions for Hybrid Retrieval},
+  journal = {ACM Transactions on Information Systems},
+  year    = {2024},
+  volume  = {42},
+  number  = {1},
+  pages   = {20:1--20:35},
+  doi     = {10.1145/3596512},
+  url     = {https://doi.org/10.1145/3596512}
+}
+
+@inproceedings{xiao2024bge,
+  author    = {Xiao, Shitao and Liu, Zheng and Zhang, Peitian and Muennighoff, Niklas and Lian, Defu and Nie, Jian-Yun},
+  title     = {{C-Pack}: Packed Resources For General {Chinese} Embeddings},
+  booktitle = {Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  year      = {2024},
+  pages     = {641--649},
+  doi       = {10.1145/3626772.3657878},
+  url       = {https://doi.org/10.1145/3626772.3657878}
+}
+
+@inproceedings{xu2025ugphysics,
+  author    = {Xu, Xin and Xu, Qiyun and Xiao, Tong and Chen, Tianhao and Yan, Yuchen and Zhang, Jiaxin and Diao, Shizhe and Yang, Can and Wang, Yang},
+  title     = {{UGPhysics}: A Comprehensive Benchmark for Undergraduate Physics Reasoning with Large Language Models},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {267},
+  year      = {2025},
+  pages     = {69849--69877},
+  publisher = {PMLR},
+  url       = {https://proceedings.mlr.press/v267/xu25ai.html}
+}
+
+@article{shabbir2025thinkgeo,
+  title = {{ThinkGeo}: Evaluating Tool-Augmented Agents for Remote Sensing Tasks},
+  author = {Shabbir, Akashah and Munir, Muhammad Akhtar and Dudhane, Akshay
+    and Sheikh, Muhammad Umer and Khan, Muhammad Haris and Fraccaro, Paolo
+    and Moreno, Juan Bernabe and Khan, Fahad Shahbaz and Khan, Salman},
+  journal = {arXiv preprint arXiv:2505.23752},
+  year = {2025},
+  url = {https://arxiv.org/abs/2505.23752}
+}
+
+@misc{qwen35,
+  title = {{Qwen3.5}: Towards Native Multimodal Agents},
+  author = {{Qwen Team}},
+  month = feb,
+  year = {2026},
+  url = {https://qwen.ai/blog?id=qwen3.5},
+  note = {9B model card: \url{https://huggingface.co/Qwen/Qwen3.5-9B}}
+}
+
+@article{gemmateam2026gemma4,
+  title = {Gemma 4 Technical Report},
+  author = {{Gemma Team}},
+  journal = {arXiv preprint arXiv:2607.02770},
+  year = {2026},
+  url = {https://arxiv.org/abs/2607.02770}
+}
+
+@misc{deepseek2026flash,
+  title = {{DeepSeek-V4.1-Flash-1017} Update},
+  author = {{DeepSeek}},
+  year = {2026},
+  howpublished = {DeepSeek API Docs, Change Log},
+  url = {https://api-docs.deepseek.com/updates/}
+}
+
+@misc{baai2023bgesmallen,
+  title = {{BAAI/bge-small-en-v1.5}},
+  author = {{Beijing Academy of Artificial Intelligence}},
+  year = {2023},
+  note = {Model card},
+  url = {https://huggingface.co/BAAI/bge-small-en-v1.5}
+}

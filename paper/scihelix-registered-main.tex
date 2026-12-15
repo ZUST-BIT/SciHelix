@@ -1,0 +1,99 @@
+  \newcommand{\tablelabelsize}{\fontsize{8}{10}\selectfont}
+  \newcommand{\benchmarklabel}[2]{%
+    \makebox[61.2pt][c]{\shortstack[c]{{\small\textbf{#2}\vphantom{\textbf{Ag}}}\\[1pt]{\tablelabelsize\citep{#1}}}}}
+  \newcommand{\accpair}[2]{#1\kern.65pt\(\scriptstyle\to\)\kern.65pt#2}
+  \newcommand{\resultcell}[2]{\makebox[42pt][r]{#1}\kern1.2pt\makebox[18pt][r]{#2}}
+  \newcommand{\metricheads}{\resultcell{\makebox[42pt][c]{\footnotesize Accuracy}}{\shortstack[r]{\scriptsize Repair\\\scriptsize Rate}}}
+  \definecolor{gainwash}{RGB}{229,239,244}
+  \newcommand{\gainpair}[2]{\begingroup\setlength{\fboxsep}{0pt}%
+    \colorbox{gainwash}{\makebox[42pt][r]{\strut\accpair{#1}{#2}}}\endgroup}
+  \setlength{\tabcolsep}{0pt}
+  \renewcommand{\arraystretch}{1.08}
+  \fontsize{8}{10}\selectfont
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}\hspace{3.8pt}}*{4}{c@{\hspace{3.0pt}}}c@{}}
+    \toprule
+    Knowledge Selector
+      & \benchmarklabel{pmlr-v235-wang24z}{SciBench}
+      & \benchmarklabel{pmlr-v202-lai23b}{DS-1000}
+      & \benchmarklabel{khandekar2024medcalcbench}{MedCalc}
+      & \benchmarklabel{xiao2026geommbench}{GeoMMBench}
+      & \benchmarklabel{pmlr-v306-shen26aa}{SciAgentGym} \\
+    \cmidrule(lr){2-2}\cmidrule(lr){3-3}\cmidrule(lr){4-4}\cmidrule(lr){5-5}\cmidrule(l){6-6}
+    {\footnotesize Original \(\to\) \textbf{+SciHelix}}
+      & \metricheads & \metricheads & \metricheads & \metricheads & \metricheads \\
+    \midrule
+    {\tablelabelsize\tableref{robertson2009bm25}{BM25}}
+      & \resultcell{\accpair{53.27}{53.27}}{0.00}
+      & \resultcell{\accpair{32.87}{33.80}}{3.79}
+      & \resultcell{\accpair{36.33}{39.51}}{5.00}
+      & \resultcell{\accpair{58.46}{58.08}}{0.93}
+      & \resultcell{\accpair{66.67}{\textbf{72.73}}}{\underline{18.18}} \\
+    {\tablelabelsize\tableref{xiao2024bge}{BGE}}
+      & \resultcell{\accpair{53.92}{54.90}}{2.84}
+      & \resultcell{\accpair{34.49}{36.11}}{4.24}
+      & \resultcell{\accpair{38.58}{41.95}}{5.49}
+      & \resultcell{\gainpair{56.15}{58.46}}{6.14}
+      & \resultcell{\accpair{65.91}{69.70}}{11.11} \\
+    {\tablelabelsize\tableref{abdallah2026llmretrievers}{RRF}}
+      & \resultcell{\accpair{56.21}{57.84}}{\underline{3.73}}
+      & \resultcell{\accpair{32.64}{33.80}}{4.12}
+      & \resultcell{\accpair{37.45}{40.07}}{4.19}
+      & \resultcell{\gainpair{56.92}{\textbf{59.23}}}{\underline{6.25}}
+      & \resultcell{\accpair{67.42}{68.94}}{4.65} \\
+    {\tablelabelsize\tableref{gao-etal-2023-precise}{HyDE}}
+      & \resultcell{\gainpair{53.92}{55.56}}{3.55}
+      & \resultcell{\accpair{35.19}{\textbf{36.57}}}{3.93}
+      & \resultcell{\accpair{38.20}{41.57}}{5.45}
+      & \resultcell{\accpair{57.31}{58.08}}{4.50}
+      & \resultcell{\accpair{59.85}{62.12}}{5.66} \\
+    {\tablelabelsize\tableref{sun-etal-2023-chatgpt}{RankGPT}}
+      & \resultcell{\gainpair{52.61}{54.25}}{3.45}
+      & \resultcell{\gainpair{30.56}{33.33}}{5.33}
+      & \resultcell{\accpair{36.52}{40.07}}{5.60}
+      & \resultcell{\accpair{59.62}{58.85}}{2.86}
+      & \resultcell{\accpair{68.18}{68.18}}{0.00} \\
+    {\tablelabelsize\tableref{lee-etal-2025-shifting}{SetR-Prompt}}
+      & \resultcell{\accpair{59.48}{\textbf{59.80}}}{0.81}
+      & \resultcell{\accpair{35.42}{\textbf{36.57}}}{3.94}
+      & \resultcell{\accpair{35.96}{39.89}}{6.14}
+      & \resultcell{\accpair{53.85}{55.00}}{3.33}
+      & \resultcell{\accpair{68.94}{71.21}}{7.32} \\
+    {\tablelabelsize\tableref{pmlr-v267-gutierrez25a}{HippoRAG~2}}
+      & \resultcell{\accpair{55.23}{55.56}}{1.46}
+      & \resultcell{\accpair{34.95}{35.65}}{2.14}
+      & \resultcell{\accpair{39.14}{\textbf{42.51}}}{5.54}
+      & \resultcell{\accpair{57.69}{\textbf{59.23}}}{4.55}
+      & \resultcell{\accpair{65.91}{66.67}}{2.22} \\
+    {\tablelabelsize\tableref{yao2023react}{ReAct}}
+      & \resultcell{\accpair{53.59}{54.58}}{2.11}
+      & \resultcell{\accpair{30.79}{32.64}}{4.35}
+      & \resultcell{\accpair{37.83}{41.01}}{5.12}
+      & \resultcell{\accpair{57.69}{58.85}}{3.64}
+      & \resultcell{\accpair{65.91}{65.91}}{0.00} \\
+    {\tablelabelsize\tableref{liu2026reftool}{RefTool}}
+      & \resultcell{\accpair{55.88}{56.54}}{1.48}
+      & \resultcell{\accpair{31.94}{34.03}}{4.76}
+      & \resultcell{\accpair{35.96}{39.51}}{5.56}
+      & \resultcell{\accpair{55.38}{56.92}}{5.17}
+      & \resultcell{\accpair{71.97}{71.97}}{0.00} \\
+    {\tablelabelsize\tableref{chirkova2025provence}{Provence-Rerank}}
+      & \resultcell{\accpair{57.52}{58.50}}{3.08}
+      & \resultcell{\accpair{33.10}{35.65}}{\underline{5.88}}
+      & \resultcell{\gainpair{35.58}{41.76}}{\underline{9.59}}
+      & \resultcell{\accpair{58.08}{57.31}}{1.83}
+      & \resultcell{\gainpair{50.76}{57.58}}{13.85} \\
+    \midrule
+    Pooled Results & \resultcell{\accpair{55.16}{56.08}}{2.26}
+      & \resultcell{\accpair{33.19}{34.81}}{4.26}
+      & \resultcell{\accpair{37.15}{40.79}}{5.78}
+      & \resultcell{\accpair{57.12}{58.00}}{3.95}
+      & \resultcell{\accpair{65.15}{67.50}}{6.74} \\
+    Comparisons (Tasks) & 3,060 (102) & 4,320 (144) & 5,340 (178) & 7,800 (260) & 1,320 (44) \\
+    Largest Gain (pp) & $+1.63$ & $+2.78$ & $+6.18$ & $+2.31$ & $+6.82$ \\
+    Repairs / Regressions & 31 / 3 & 123 / 53 & 194 / 0 & 132 / 63 & 31 / 0 \\
+    Answer Retention (\%) & 99.82 & 96.30 & 100.00 & 98.59 & 100.00 \\
+    Mean Tokens / Run & \accpair{1,659}{2,666} & \accpair{2,259}{5,010} & \accpair{2,473}{2,562} & \accpair{1,874}{2,535} & \accpair{1,296}{1,296} \\
+    \midrule
+    SciHelix (Standalone) & 59.15 & 34.49 & 38.95 & 55.00 & 47.73 \\
+    \bottomrule
+  \end{tabular*}

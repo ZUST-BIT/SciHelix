@@ -1,0 +1,14 @@
+# SciHelix paired results
+
+Run python3 recompute.py in this directory. Python 3.10 or later suffices. The script recalculates the reported point estimates below from anonymized grades and token counts. It makes no model calls. The files cover the central paired analyses and do not contain benchmark prompts, model weights or an inference engine.
+
+- **main.csv** provides one row per task, selector and repeat. Grades are binary. The selector named dense is BGE. Table 1 uses percentages within each benchmark. The denominator of the repair rate is the number of wrong initial answers.
+- **heterogeneous.csv** aggregates 30 comparisons per task. Mixed indicates a source, domain or type difference. Confirmed mixed counts repairs with a recorded output supplying a required input. These are nested counts for Table 2 and Section 5.4.
+- **first_repeat.csv** covers the 728 first BGE runs per component in Figure 4. Correct and tokens are measured without the named component, while full and full_tokens are measured with it. Compatibility is replaced by BGE ranking. The token denominator is the variant without that component.
+- **supervision.csv** uses a separate workflow identifier. It reports the candidate index and final grade with or without Compatibility classification and ranking losses during the indicated update. Each comparison uses the same candidate sets and no screening. These are the lower block of Table 16.
+- **screening.csv** holds the top candidate fixed in the separate replay of Table 10. The binary indicators eligible, quota_bge, quota_focus and router refer to Always Try, question similarity, sentence similarity and learned screening. On skipped tasks retain the original grade and initial tokens. On attempted tasks raw, raw_calls and raw_tokens give the grade, extra calls and total model tokens.
+- **partner_grades.csv** lists candidates after screening in the same replay. Grade is the recorded final answer grade for a given candidate. An empty value means that this candidate has no recorded outcome. Compatibility and bge repeat the corresponding final grades for the two rankings within each task. Appendix B.2 counts a task once, regardless of how many candidates pass. Candidate coverage depends on previously attempted routes.
+
+The main first repeat starts from 348 correct answers. The fixed-router replay starts from 346. Compare policies within each protocol. Do not pool the two or add the constructed workflows to either denominator.
+
+The file `backbones.json` preserves the counts for Tables 3, 13 and 14. The size comparison uses Qwen3.5-4B, 9B and 27B with ten selectors and three repeats. The transfer comparison uses a single BGE run for Qwen3.5-9B, Gemma and DeepSeek. Each panel has its own denominator. Gain is the difference in correct answers divided by the number of paired runs, expressed in percentage points.

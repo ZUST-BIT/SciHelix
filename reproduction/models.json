@@ -1,0 +1,30 @@
+{
+  "append": {
+    "path": "reports/paper_unified_20261122/development/scihelix_repair_balanced_20261203_deduplicated/shared.json",
+    "sha256": "527d96a66f97fe03e7a0d61104243896f028714920184a6d4461320ba371b510"
+  },
+  "standalone": {
+    "path": "reports/paper_unified_20261122/development/scihelix_windows_qwen_frozen_20261203/shared.json",
+    "sha256": "82bf9e68844d6c62f518583d90d297fe73431dff1b7ae97709a637fa68ae040b"
+  },
+  "joint": {
+    "path": "reports/paper_unified_20261122/development/scihelix_three_benchmark_native_dev_20261204/candidate_v2/shared.json",
+    "sha256": "8a68b01754c8d10b75bc202f14bc6d9be34952e322ebcf77a77f6a7db5c9f721"
+  },
+  "api_records.jsonl": {
+    "path": "reports/paper_full_audit_20261120/architecture/mixed/api_records.jsonl",
+    "sha256": "39410051988d4bb3f921f160afa9a8cf99a5c6f6908fafa471b5118e9afe0193"
+  },
+  "api_embeddings.npy": {
+    "path": "reports/paper_full_audit_20261120/architecture/mixed/api_embeddings.npy",
+    "sha256": "ac2c8f86fe2cd5ed0af1e3879435e397a0c714bdaa4ac4652b44b4212f1a4e1d"
+  },
+  "transfer_pretrain.pt": {
+    "path": "reports/paper_full_audit_20261120/architecture/mixed/transfer_pretrain.pt",
+    "sha256": "e3f8bd945ead4c2c89ef54fe7f6fe875ac953fe03659cc8fe8efc4f5e7982e24"
+  },
+  "pretrain_protocol.json": {
+    "path": "reports/paper_full_audit_20261120/architecture/mixed/pretrain_protocol.json",
+    "sha256": "c855a8b6b48a5d15346161958aed814a1299aa295b87ef98b23eb94112e6a77d"
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "SciBench": {
+    "ten_selectors": {
+      "4B": {
+        "pairs": 3060,
+        "original_correct": 1455,
+        "augmented_correct": 1489,
+        "repairs": 38,
+        "regressions": 4
+      },
+      "9B": {
+        "pairs": 3060,
+        "original_correct": 1688,
+        "augmented_correct": 1716,
+        "repairs": 31,
+        "regressions": 3
+      },
+      "27B": {
+        "pairs": 3060,
+        "original_correct": 2061,
+        "augmented_correct": 2068,
+        "repairs": 9,
+        "regressions": 2
+      }
+    },
+    "one_selector": {
+      "Qwen": {
+        "pairs": 102,
+        "original_correct": 56,
+        "augmented_correct": 57,
+        "repairs": 1,
+        "regressions": 0
+      },
+      "Gemma": {
+        "pairs": 102,
+        "original_correct": 63,
+        "augmented_correct": 64,
+        "repairs": 1,
+        "regressions": 0
+      },
+      "DeepSeek": {
+        "pairs": 102,
+        "original_correct": 67,
+        "augmented_correct": 71,
+        "repairs": 4,
+        "regressions": 0
+      }
+    }
+  },
+  "DS-1000": {
+    "ten_selectors": {
+      "4B": {
+        "pairs": 4320,
+        "original_correct": 1009,
+        "augmented_correct": 1091,
+        "repairs": 104,
+        "regressions": 22
+      },
+      "9B": {
+        "pairs": 4320,
+        "original_correct": 1434,
+        "augmented_correct": 1504,
+        "repairs": 123,
+        "regressions": 53
+      },
+      "27B": {
+        "pairs": 4320,
+        "original_correct": 2060,
+        "augmented_correct": 2110,
+        "repairs": 105,
+        "regressions": 55
+      }
+    },
+    "one_selector": {
+      "Qwen": {
+        "pairs": 144,
+        "original_correct": 51,
+        "augmented_correct": 53,
+        "repairs": 5,
+        "regressions": 3
+      },
+      "Gemma": {
+        "pairs": 144,
+        "original_correct": 68,
+        "augmented_correct": 69,
+        "repairs": 3,
+        "regressions": 2
+      },
+      "DeepSeek": {
+        "pairs": 144,
+        "original_correct": 101,
+        "augmented_correct": 105,
+        "repairs": 5,
+        "regressions": 1
+      }
+    }
+  },
+  "MedCalc": {
+    "ten_selectors": {
+      "4B": {
+        "pairs": 5340,
+        "original_correct": 1647,
+        "augmented_correct": 1871,
+        "repairs": 224,
+        "regressions": 0
+      },
+      "9B": {
+        "pairs": 5340,
+        "original_correct": 1984,
+        "augmented_correct": 2178,
+        "repairs": 194,
+        "regressions": 0
+      },
+      "27B": {
+        "pairs": 5340,
+        "original_correct": 2285,
+        "augmented_correct": 2509,
+        "repairs": 224,
+        "regressions": 0
+      }
+    },
+    "one_selector": {
+      "Qwen": {
+        "pairs": 178,
+        "original_correct": 66,
+        "augmented_correct": 72,
+        "repairs": 6,
+        "regressions": 0
+      },
+      "Gemma": {
+        "pairs": 178,
+        "original_correct": 69,
+        "augmented_correct": 75,
+        "repairs": 6,
+        "regressions": 0
+      },
+      "DeepSeek": {
+        "pairs": 178,
+        "original_correct": 97,
+        "augmented_correct": 101,
+        "repairs": 4,
+        "regressions": 0
+      }
+    }
+  },
+  "GeoMMBench": {
+    "ten_selectors": {
+      "4B": {
+        "pairs": 7800,
+        "original_correct": 3483,
+        "augmented_correct": 3642,
+        "repairs": 369,
+        "regressions": 210
+      },
+      "9B": {
+        "pairs": 7800,
+        "original_correct": 4455,
+        "augmented_correct": 4524,
+        "repairs": 132,
+        "regressions": 63
+      },
+      "27B": {
+        "pairs": 7800,
+        "original_correct": 5214,
+        "augmented_correct": 5271,
+        "repairs": 150,
+        "regressions": 93
+      }
+    },
+    "one_selector": {
+      "Qwen": {
+        "pairs": 260,
+        "original_correct": 146,
+        "augmented_correct": 152,
+        "repairs": 7,
+        "regressions": 1
+      },
+      "Gemma": {
+        "pairs": 260,
+        "original_correct": 156,
+        "augmented_correct": 157,
+        "repairs": 6,
+        "regressions": 5
+      },
+      "DeepSeek": {
+        "pairs": 260,
+        "original_correct": 176,
+        "augmented_correct": 178,
+        "repairs": 3,
+        "regressions": 1
+      }
+    }
+  },
+  "SciAgentGym": {
+    "ten_selectors": {
+      "4B": {
+        "pairs": 1320,
+        "original_correct": 890,
+        "augmented_correct": 930,
+        "repairs": 40,
+        "regressions": 0
+      },
+      "9B": {
+        "pairs": 1320,
+        "original_correct": 860,
+        "augmented_correct": 891,
+        "repairs": 31,
+        "regressions": 0
+      },
+      "27B": {
+        "pairs": 1320,
+        "original_correct": 994,
+        "augmented_correct": 1022,
+        "repairs": 28,
+        "regressions": 0
+      }
+    },
+    "one_selector": {
+      "Qwen": {
+        "pairs": 44,
+        "original_correct": 29,
+        "augmented_correct": 31,
+        "repairs": 2,
+        "regressions": 0
+      },
+      "Gemma": {
+        "pairs": 44,
+        "original_correct": 28,
+        "augmented_correct": 30,
+        "repairs": 2,
+        "regressions": 0
+      },
+      "DeepSeek": {
+        "pairs": 44,
+        "original_correct": 34,
+        "augmented_correct": 35,
+        "repairs": 1,
+        "regressions": 0
+      }
+    }
+  }
+}

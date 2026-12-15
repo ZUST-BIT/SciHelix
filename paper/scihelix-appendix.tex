@@ -1,0 +1,824 @@
+\section{Method and Reproducibility}
+\label{app:method-details}
+
+\makeatletter
+\setlength{\textfloatsep}{11pt plus 1pt minus 1pt}
+\setlength{\floatsep}{10pt plus 1pt minus 1pt}
+\setlength{\intextsep}{10pt plus 1pt minus 1pt}
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt plus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\subsection{Tasks and Initial Evidence}
+\label{app:data-pool}
+
+\paragraph{Task Selection.}
+Table~\ref{tab:registered-head-splits} defines the unit we keep intact
+across splits. We group MedCalc and GeoMMBench tasks by public inputs
+before inspecting outcomes and resize each full image identically at all
+solver sizes. The evaluation includes a previously inspected SciBench
+text set. For SciAgentGym, we adapt 44 SciAgentBench tasks from seven
+sets with grading rules. Of these, 21 come from the initial holdout,
+seven have no match in earlier records, and 16 have documented prior
+exposure.
+
+\begin{table}[!htb]
+  \centering\footnotesize\setlength{\tabcolsep}{0pt}
+  \caption{Task units and token limits per call for Qwen3.5-9B.
+    SciAgentGym uses a deterministic grader without a review call.}
+  \label{tab:registered-head-splits}
+  \label{tab:registered-run-caps}
+  \begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    Benchmark & Task Unit & Tasks & Select & Solve & Review \\
+    \midrule
+    SciBench & Source Problem & 102 & 1,536 & 4,096 & 1,024 \\
+    DS-1000 & Canonical Problem & 144 & 1,536 & 4,096 & 1,024 \\
+    MedCalc & Clinical Case & 178 & 320 & 96 & 1,024 \\
+    GeoMMBench & Image Group & 260 & 1,024 & 1,024 & 1,024 \\
+    SciAgentGym & Author Task & 44 & 1,024 & 512 & Off \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\phantomsection
+\label{app:selector-interfaces}
+\paragraph{Selector Interfaces.}
+We normalize publisher names to track sources across splits.
+Within each pool, BM25 scores lexical relevance, while BGE embeds both queries and resources
+with \texttt{bge-small-en-v1.5}~\citep{baai2023bgesmallen}. RRF combines
+their rankings~\citep{abdallah2026llmretrievers} and uses the top result
+on GeoMMBench. HyDE instead embeds a generated reference as the query.
+
+Once retrieval produces candidates, RankGPT orders a shortlist in one prompt, while
+Provence-Rerank scores a dense shortlist and returns whole
+resources~\citep{chirkova2025provence}. To cover several needs,
+SetR-Prompt selects a set of
+resources~\citep{lee-etal-2025-shifting}, while HippoRAG~2 propagates
+relevance from passages and selected graph facts. The two agent-based
+selectors differ in how they search. ReAct sees the first item and
+performs one search or lookup, whereas RefTool shortlists groups by
+retrieval rank before selecting entries by source and
+domain~\citep{liu2026reftool}.
+
+\subsection{Training and Supervision}
+\label{app:training}
+
+\paragraph{Resource Preparation.}
+We combine 12,899 API entries from Matplotlib, NetworkX, pandas,
+scikit-learn, and SymPy with 671 public records. These include
+GeoAgentBench tools, TheoremQA theorems, SciCode-Verified formulas,
+DiscoveryBench and seaborn tables, and SciPy constants. Together,
+the 13,570 resources span 11 sources and six knowledge types.
+
+Source-specific scripts extract text and assign source, domain, and
+knowledge type tags. Separate keyword rules map documented parameters and
+return values to 13 role types. For instance, a DataFrame returned by a
+tool has the role type tabular data. We recover both input and output
+roles for 2,172 resources. To form the splits in
+Table~\ref{tab:training-supervision}, we assign each source module as a
+unit to training or validation.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Pretraining pairs per class and observed routing labels
+    (positive/negative). A training record may contain multiple
+    plans. Only observed labels contribute to the loss.}
+  \label{tab:training-supervision}
+  \footnotesize
+  \setlength{\tabcolsep}{0pt}
+  \begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}rr@{}}
+    \toprule
+    Encoder Pretraining & Training & Validation \\
+    \midrule
+    Resources & 12{,}107 & 1{,}463 \\
+    Pairs Per Class & 34{,}052 & 2{,}907 \\
+    \quad Cross-Type Pairs Per Class & 9{,}082 & 216 \\
+    \bottomrule
+  \end{tabular*}\par\smallskip
+  \scriptsize
+  \begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}rrrrr@{}}
+    \toprule
+    Source & Records & Weight & Sufficiency & Necessity & Compatibility \\
+    \midrule
+    Archive       & 2,210 & 1.00 & 1,449/2,305 & 399/434 & 520/2,364 \\
+    Solver Trials & 46    & 0.35 & 25/21       & 0/0     & 0/0 \\
+    Extra Trials  & 12    & 0.50 & 9/25        & 0/5     & 4/2 \\
+    Tool Trials   & 4     & 0.40 & 0/6         & 4/0     & 4/4 \\
+    Constructed   & 145   & 0.15 & 217/146     & 73/144  & 145/73 \\
+    \midrule
+    \multicolumn{3}{@{}l}{First Update (2,417 Records)} & 1,700/2,503 & 476/583 & 673/2,443 \\
+    \multicolumn{3}{@{}l}{Second Update (17 Added)} & 18/20 & 2/3 & 12/15 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\paragraph{Pair Construction.}
+For each producer, we sample consumers from other sources, grouping
+them by whether they share its knowledge type. Within each group, we
+balance positive and negative pairs and draw up to twelve per label.
+Matching role types provide approximate supervision because units, axes,
+or conventions can still differ.
+
+\paragraph{Semantic--Role Encoder.}
+We project a 384-dimensional text embedding from the frozen
+\texttt{bge-small-en-v1.5} model and two multi-hot role vectors into three
+512-dimensional tokens. The role tokens share a projection, but each token
+has its own learned identifier. Four Transformer layers process these
+tokens using eight attention heads each, GELU, a 1,024-dimensional
+feed-forward layer, and dropout of 0.08. The encoder returns a normalized
+384-dimensional semantic vector and two normalized 96-dimensional vectors
+for input and output roles.
+
+\paragraph{Pretraining.}
+The semantic loss is one minus the cosine similarity to the frozen text
+embedding, while the role loss combines two binary cross-entropy terms.
+For recovery, we mask each role vector independently with probability 0.70
+and predict observed labels on masked vectors. For pair prediction, the
+logit is 12 times the dot product of the producer's output vector and the
+consumer's input vector. With \(\alpha=\beta=0.45\), we train for six
+epochs with AdamW at a learning rate of $4.5\times10^{-4}$, weight decay
+of 0.03, and seed 17172. We then freeze the checkpoint with the lowest
+validation loss on held-out modules.
+
+\paragraph{Training Labels.}
+We hold the seed and limits fixed when we retry the initial plan,
+remove or replace the addition, or substitute a strong single resource.
+For example, a MedCalc extension may supply the required input and pass
+the grader, yet a successful retry makes the Necessity label negative.
+The plan's grade still supervises Sufficiency, and the input it supplies
+determines Compatibility. We record checked executions separately from
+model replies and mask labels that require missing or truncated outcomes.
+
+\paragraph{Plan Features.}
+Of the 38 features in \(\phi(q,S)\), ten measure semantic relevance
+through six text similarities and four word overlaps. Nineteen capture
+roles and constraints. These count task roles (two), compare the task with
+the first and last resources (two), describe adjacent links (four),
+measure required inputs and coverage (five), and encode layout, link, and
+comparison constraints (six). The remaining nine describe task and plan
+size (five) and resource tags (four). Sufficiency pairs \(\phi(q,S)\) with
+zeros, while the other heads pair \(\phi_0\) with the change
+\(\Delta\phi_k\) from adding \(k\).
+
+\paragraph{Few-Shot Routing Training.}
+The network standardizes the 76 inputs using training statistics and
+passes them through a 16-unit GELU layer shared by the three heads. Before
+applying the sigmoid, it subtracts a fixed offset from each logit. For
+Sufficiency, Necessity, and Compatibility, the offsets are \(0.763216\),
+\(-0.561484\), and \(0.328428\), respectively. We weight binary
+cross-entropy on observed labels by 1 for Sufficiency, 0.25 for Necessity,
+and 0.5 for Compatibility. Within each head, we balance the observed
+classes and weight tasks and datasets to limit the influence of repeated
+trials.
+
+Compatibility also ranks additions for the same task. Let \(M\)
+contain candidates with known labels, \(P\) the compatible candidates
+in \(M\), and \(z_{\mathrm{comp}}(k)\) the logit for candidate \(k\).
+When both labels occur, we increase the probability assigned to
+compatible partners by minimizing
+\[
+  \mathcal{L}_{\mathrm{rank}}=-\log\frac{\sum_{k\in P}\exp z_{\mathrm{comp}}(k)}
+                  {\sum_{k\in M}\exp z_{\mathrm{comp}}(k)}.
+\]
+We add this loss to the weighted classification loss for each
+source and penalize the mean squared change in archived logits
+with coefficient 2.
+
+\paragraph{Routing Updates.}
+Starting from the standalone selector, we apply the source weights in
+Table~\ref{tab:training-supervision} to 2,417 records from 314 task
+groups. The archive supplies 399 of 476 positive Necessity labels, while
+the 46 solver trials supervise only Sufficiency. After 60 AdamW steps, we
+add 17 records from 15 groups for another 36 steps. We average new losses
+over modes within each dataset and then over datasets, retaining the
+earlier classification loss with weight 0.4 and anchoring logits to the
+first update. Both updates use a learning rate of \(9\times10^{-4}\) and
+weight decay of 0.03. With the encoder frozen, only the 1,283 routing
+parameters change.
+
+\subsection{Inference and Evaluation Protocols}
+\label{app:inference-protocol}
+
+\paragraph{Frozen Models.}
+Both modes in Section~\ref{sec:scihelix-inference} share the pretrained
+semantic--role encoder and the benchmark grader. For SciBench and DS-1000,
+we use the original heads for standalone selection and the first update
+for augmentation. For MedCalc, GeoMMBench, and SciAgentGym, both modes use
+the heads trained on the expanded set. In every case, we freeze the heads
+before evaluation.
+
+\paragraph{Decoding and Evidence Limits.}
+For the calls in Table~\ref{tab:registered-run-caps}, we sample at
+temperature 0.2 with seeds 620113, 620131, and 620147. GeoMMBench uses the
+original images and greedy decoding with repeat identifiers 77201, 77213,
+and 77237. We set separate character limits for evidence. Initial and
+standalone plans allow 4,200 characters on MedCalc and GeoMMBench and
+5,200 on SciAgentGym. On all three, extended plans allow 8,400 characters
+and preserve the original evidence in order.
+When an extension adds several resources, we compute
+\(\Delta\phi_k\) once for the entire sequence in
+Algorithm~\ref{alg:evidence-routing}.
+
+\begin{algorithm}[!htb]
+\caption{Extending an Existing Evidence Plan}
+\label{alg:evidence-routing}
+\footnotesize
+\begin{algorithmic}[1]
+\STATE Receive task \(q\), plan \(S_0\), and answer \(y_0\).
+\IF{the task and plan already meet the requirement}
+  \STATE \textbf{return} \(y_0\)
+\ELSIF{the requirement is uncertain and
+         \(p_{\mathrm{suf}}(S_0)\ge\tau_{\mathrm{suf}}\)}
+  \STATE \textbf{return} \(y_0\)
+\ENDIF
+\STATE Form extensions of \(S_0\) that fit the remaining budget.
+\IF{the public inputs identify one verified completion}
+  \STATE Use that completion as \(S^\star\).
+\ELSE
+  \STATE Discard heterogeneous \(S_k\) if \(p_{\mathrm{nec}}(S_k)<\tau_{\mathrm{nec}}\).
+  \STATE Rank all remaining plans by \(p_{\mathrm{comp}}(S_k)\).
+  \STATE If there is no unique winner, \textbf{return} \(y_0\).
+  \STATE Set \(S^\star\) to the winning plan.
+\ENDIF
+\STATE Run the selected plan when executable.
+\STATE If its final result passes the checks, \textbf{return} the result.
+\STATE If revision is unavailable, \textbf{return} \(y_0\).
+\STATE Ask the host to solve \(q\) with \(S^\star\) once.
+\STATE \textbf{return} the revision if review accepts it, else \(y_0\).
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Decision Thresholds.}
+Sufficiency and Necessity both default to thresholds of 0.50, though the
+agent bypasses Sufficiency when it knows an input is missing. In the
+separate BGE replay described in Appendix~\ref{app:shared-delivery-details}, the
+frozen router uses 0.76289 and 0.17172, respectively, rounded to five
+decimals. For the SciBench and DS-1000 controls, the agent starts with up
+to three resources and 4,200 characters, then may add one resource and
+request one revision and one review.
+
+\paragraph{Executable Evidence.}
+On MedCalc, Run Plan computes the result from public calculator inputs. If
+both a formula and a documented supplier of a missing input are absent,
+the agent can add them together. We apply the same answer normalization in
+every comparison. On SciAgentGym, by contrast, each task set has a fixed resource pool, and the host can
+make up to four tool calls and fall back to the solver once. The agent can
+submit a checked result directly when it combines evidence from different
+sources. Otherwise, it keeps the original answer. A deterministic grader
+checks the required outputs without a Model Review call.
+
+\paragraph{Matching and Cost.}
+We match runs by task, selector, repeat, and initial evidence and record
+the solver, pool, prompts, replies, and grader. We reuse replies only
+for identical messages, solvers, and decoding settings. The token count
+includes all inputs and outputs, even for reused replies, rejected
+proposals, and reviews.
+
+\paragraph{Paired Measures.}
+We grade all required outputs together. For binary grades, let $N$ count completed pairs, $C_0$ correct initial
+answers, $R$ repairs, and $H$ regressions. Then
+\[
+  \begin{gathered}
+    \mathrm{Repair}=\frac{R}{N-C_0},\qquad
+    \mathrm{Retention}=1-\frac{H}{C_0},\\
+    \Delta\mathrm{Acc}=\frac{R-H}{N}.
+  \end{gathered}
+\]
+We compute gains in percentage points as \(100\,\Delta\mathrm{Acc}\) from
+the original counts, since rounding the two accuracies first can change
+their displayed difference. We omit rates with empty denominators.
+For coverage, we count each repaired task once across all runs.
+
+\section{Detailed Results for the Research Questions}
+\label{app:full-results}
+
+\subsection{Accuracy, Retention, and Cost (RQ1)}
+\label{app:host-selector-results}
+
+\label{app:selector-flips}
+\label{app:family-breadth}
+\phantomsection\label{app:standalone-repeats}
+\paragraph{Repairs by Selector and Task.}
+Table~\ref{tab:selector-flips} counts a task as repaired after
+one successful correction. Figure~\ref{fig:family-coverage} instead
+counts tasks with more correct answers overall. On DS-1000, for example, every selector repairs more errors
+than it introduces, yet only 43 of the 53 repaired tasks improve
+overall. The five most frequently repaired tasks account for 29.3\%
+of repairs on DS-1000, compared with 70.6\% on MedCalc, where BGE's
+18 repairs span seven tasks. On GeoMMBench, all three greedy repeats
+agree, so RankGPT gains nine answers on three tasks and loses 15 on
+five.
+
+\begin{table}[!htb]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{0.5pt}\renewcommand{\arraystretch}{1.10}
+  \caption{Repairs / regressions by selector, with distinct repaired
+    tasks in parentheses. Top Five gives the share of repairs on the
+    five most frequently repaired tasks. The median is per repaired
+    task. Gain intervals use a 95\% task bootstrap. The standalone
+    block counts tasks across three runs.}
+  \label{tab:standalone-repeats}
+  \label{tab:selector-flips}
+  \label{tab:family-breadth}
+  \fontsize{8}{9.45}\selectfont
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+    \toprule
+    Selector & \scriptsize SciBench & \scriptsize DS-1000 & \scriptsize MedCalc
+      & \scriptsize\shortstack[r]{GeoMM\\Bench} & \scriptsize\shortstack[r]{SciAgent\\Gym} \\
+    \midrule
+    BM25 & 0/0 (0) & 11/7 (6) & 17/0 (6) & 3/6 (1) & 8/0 (3) \\
+    BGE & 4/1 (2) & 12/5 (8) & 18/0 (7) & 21/3 (7) & 5/0 (2) \\
+    RRF & 5/0 (3) & 12/7 (10) & 14/0 (5) & 21/3 (7) & 2/0 (1) \\
+    HyDE & 5/0 (4) & 11/5 (9) & 18/0 (7) & 15/9 (5) & 3/0 (2) \\
+    RankGPT & 5/0 (3) & 16/4 (11) & 19/0 (7) & 9/15 (3) & 0/0 (0) \\
+    SetR-Prompt & 1/0 (1) & 11/6 (9) & 21/0 (11) & 12/3 (4) & 3/0 (2) \\
+    HippoRAG~2 & 2/1 (2) & 6/3 (6) & 18/0 (7) & 15/3 (5) & 1/0 (1) \\
+    ReAct & 3/0 (1) & 13/5 (12) & 17/0 (7) & 12/3 (4) & 0/0 (0) \\
+    RefTool & 2/0 (2) & 14/5 (11) & 19/0 (7) & 18/6 (6) & 0/0 (0) \\
+    Provence-Rerank & 4/1 (3) & 17/6 (13) & 33/0 (12) & 6/12 (2) & 9/0 (3) \\
+    \midrule
+\multicolumn{6}{@{}l}{\emph{Across Ten Selectors}} \\
+    Median Repairs & 2 & 2 & 18.5 & 3 & 3 \\
+    Top Five (\%) & 87.1 & 29.3 & 70.6 & 38.6 & 83.9 \\
+    Gain CI (pp) & {\scriptsize 0.10--2.29} & {\scriptsize 0.67--2.64}
+      & {\scriptsize 3.09--4.18} & {\scriptsize 0.19--1.65} & {\scriptsize 0.76--4.32} \\
+    \midrule
+    \multicolumn{6}{@{}l}{\emph{Standalone Selection}} \\
+    Always Correct & 49 & 40 & 57 & 143 & 19 \\
+    Variable Grades & 25 & 20 & 27 & 0 & 5 \\
+    Min. Accuracy (\%) & 55.88 & 33.33 & 35.96 & 55.00 & 45.45 \\
+    Max. Accuracy (\%) & 61.76 & 35.42 & 41.01 & 55.00 & 50.00 \\
+    Mean Tokens & 969 & 951 & 1,586 & 822 & 593 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\paragraph{Variation Across Tasks and Runs.}
+In standalone mode, grades vary across repeats on up to 27 tasks
+per benchmark, while greedy decoding on GeoMMBench gives identical grades.
+For augmentation, we resample whole tasks with all 30 pairs intact for the gain
+intervals, stratifying by benchmark and public input group. Stratifying
+only by benchmark widens the pooled 95\% interval from 1.41--2.21 to
+1.13--2.54 pp. For Figure~\ref{fig:repair-recurrence}, we resample the
+110 repaired tasks within benchmarks. Both analyses use 30,000 draws
+and seed 81424392.
+
+\paragraph{Sensitivity to Task Composition.}
+Table~\ref{tab:task-sensitivity} omits each benchmark in turn and
+recomputes the intervals on the remaining tasks. We also exclude the
+seven MedCalc tasks with complete Devine inputs and the two benchmarks
+with previously inspected tasks identified in Appendix~\ref{app:data-pool}.
+With both exclusions, all ten selectors still improve overall and the
+pooled gain is 0.92 pp.
+
+\input{scihelix-task-sensitivity}
+
+\phantomsection\label{app:full-panel-cost}
+
+\paragraph{Inference Costs.}
+Table~\ref{tab:full-panel-cost} separates how often the agent spends
+extra tokens from how much it spends when it does. On GeoMMBench,
+the 90th percentile is more than twice the median. On DS-1000, even
+the median exceeds that percentile, and most extra tokens go to
+rejected proposals.
+
+\begin{table}[!htb]
+  \centering\footnotesize\setlength{\tabcolsep}{0.7pt}
+  \caption{Decisions and added model tokens in the 9B runs.
+    Initial errors give the denominators for Table~\ref{tab:heterogeneous-repairs}.
+    Path means use all runs. The last row divides total extra tokens
+    by repairs minus regressions.}
+  \label{tab:full-panel-cost}
+  \label{tab:cost-by-routing-outcome}
+  \begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}rrrrr@{}}
+    \toprule
+    Measure & \scriptsize SciBench & \scriptsize DS-1000 & \scriptsize MedCalc &
+      \scriptsize\shortstack[r]{GeoMM\\Bench} & \scriptsize\shortstack[r]{SciAgent\\Gym} \\
+    \midrule
+    Initial Errors & 1,372 & 2,886 & 3,356 & 3,345 & 460 \\
+    \midrule
+    \multicolumn{6}{@{}l}{\emph{Runs By Decision}} \\
+    Kept Early & 1,976 & 619 & 5,110 & 3,891 & 1,276 \\
+    Rejected & 1,031 & 2,578 & 0 & 3,597 & 1 \\
+    Adopted & 53 & 1,123 & 230 & 312 & 43 \\
+    \quad Heterogeneous & 37 & 349 & 225 & 294 & 43 \\
+    \addlinespace[2pt]
+    \multicolumn{6}{@{}l}{\emph{Runs With Extra Tokens}} \\
+    Runs & 1,052 & 3,701 & 230 & 3,909 & 1 \\
+    Median & 2,564.5 & 3,416 & 2,155 & 1,109 & 725 \\
+    90th Percentile & 4,659 & 4,666 & 2,662 & 2,256 & 725 \\
+    \addlinespace[2pt]
+    \multicolumn{6}{@{}l}{\emph{Mean Extra Tokens Per Run}} \\
+    Rejected & 987.51 & 1,674.43 & 0.00 & 557.72 & 0.55 \\
+    Adopted & 19.65 & 1,076.20 & 89.20 & 103.02 & 0.00 \\
+    \midrule
+    \multicolumn{6}{@{}l}{\emph{Tokens Per Additional Correct Answer}} \\
+    All Paths & 110,068 & 169,754 & 2,455 & 74,692 & 23 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\paragraph{Budget and Review.}
+\phantomsection\label{app:evidence-allowance}
+Raising the MedCalc limit from 4,200 to 8,400 characters admits 44 more
+proposals and lifts the repair rate from 4.71\% to 5.78\%.
+In a separate SciBench replay with fixed proposals across ten selectors,
+skipping Model Review saves 21.1\% of tokens but loses 33 correct
+answers and gains 26.
+
+\input{scihelix-routing-controls}
+
+\subsection{How Heterogeneous Evidence Contributes (RQ3)}
+\label{app:composition-audit}
+
+\paragraph{Identifying Complementary Resources.}
+For each of the 1,761 adopted revisions in
+Table~\ref{tab:scihelix-main-results}, we check whether the record shows
+one resource supplying an input to another. If so, we compare the linked
+resources, at least one of which was added. Otherwise, we compare
+additions with initial resources wherever both tags are known. An addition
+can differ from one resource in source and from another in domain. A
+format change or an empty initial plan can leave no comparable pair.
+
+Table~\ref{tab:adopted-crossings} groups the 948 heterogeneous revisions
+by the exact combination of differences. Repairs with a documented link
+span two SciBench tasks, seven MedCalc tasks, and eight SciAgentGym tasks.
+Only SciBench and MedCalc have links across all three dimensions. For two of the
+31 linked repairs on SciAgentGym, all three controls fail (retry,
+removal, and substitution).
+
+\paragraph{What the Agent Adds.}
+Across the ten MedCalc selectors, 174 of 194 repairs link a formula to an
+input supplier. The agent adds the supplier in 117 runs, the formula in
+six, and both in 51. In the other 20 repairs, a new formula uses public
+inputs directly. Fifteen of these cross domains and five lack a comparable
+resource pair. Across all repairs, the solver's own reply passes in 32
+runs, while Submit Result delivers the checked value in the remaining 162.
+
+DS-1000 and GeoMMBench records identify resource differences but
+do not trace the values passed between resources. The grader in
+Figure~\ref{fig:repair-evidence}(b) checks only the final option.
+Appendix~\ref{app:case-studies} tests the effect of removing each
+resource on a separate stereo task.
+
+\begin{table}[!htb]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Adopted 9B revisions by evidence. Each revision counts
+    once, under the exact combination of differences observed.}
+  \label{tab:adopted-crossings}
+  \begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+    \toprule
+    Dimensions & Adoptions & Repairs & Regressions \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{Documented Output--Input Link}} \\
+    \quad Source & 9 & 7 & 0 \\
+    \quad Source, Domain & 34 & 24 & 0 \\
+    \quad Source, Domain, Type & 222 & 176 & 1 \\
+    \addlinespace[2pt]
+    \multicolumn{4}{@{}l}{\textit{Tag Differences Only}} \\
+    \quad Domain & 16 & 15 & 0 \\
+    \quad Type & 1 & 1 & 0 \\
+    \quad Source, Domain & 351 & 27 & 15 \\
+    \quad Source, Type & 3 & 0 & 0 \\
+    \quad Domain, Type & 3 & 0 & 1 \\
+    \quad Source, Domain, Type & 309 & 141 & 63 \\
+    \addlinespace[2pt]
+    \multicolumn{4}{@{}l}{\textit{Other Revisions}} \\
+    \quad No Recorded Difference & 776 & 99 & 39 \\
+    \quad No Comparable Pair & 37 & 21 & 0 \\
+    \midrule
+    All Revisions & 1,761 & 511 & 119 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\paragraph{When the Task Supplies the Inputs.}
+We group tasks in Table~\ref{tab:opportunity-strata} using only public
+inputs. Beyond the 12 Devine tasks, only 20 of 4,980 MedCalc runs
+change from incorrect to correct. The broader GeoMMBench grouping
+separates tasks less clearly. Accuracy rises by 1.25 pp on tasks
+flagged for a possible evidence gap and by 0.82 pp on the remaining
+tasks. The difference of 0.43 pp has a 95\% task bootstrap interval
+of $[-1.59,3.07]$ pp.
+
+\begin{table}[!htb]
+  \centering\footnotesize\setlength{\tabcolsep}{2pt}
+  \caption{Correct answers before and after augmentation on
+    the same runs. Groups use only public task information.}
+  \label{tab:opportunity-strata}
+  \begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+    \toprule
+    Stratum & Tasks & Pairs & Correct Answers \\
+    \midrule
+    \multicolumn{4}{@{}l}{MedCalc} \\
+    Devine, Complete Inputs   & 7   & 210   & $36 \to 210$ \\
+    Devine, Incomplete Inputs & 5   & 150   & $47 \to 47$ \\
+    Other Tasks               & 166 & 4,980 & $1{,}901 \to 1{,}921$ \\
+    \addlinespace
+    \multicolumn{4}{@{}l}{GeoMMBench} \\
+    Potential Evidence Gap & 40  & 1,200 & $633 \to 648$ \\
+    Other Tasks       & 220 & 6,600 & $3{,}822 \to 3{,}876$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\section{Extended Experiments}
+\label{app:extended-experiments}
+
+\subsection{Gains Across Solver Sizes}
+\label{app:backbone-scale}
+
+Table~\ref{tab:backbone-scale} breaks down the 4B and 27B gains
+in Table~\ref{tab:size-robustness}.
+Compared with the 9B results in Table~\ref{tab:selector-flips},
+27B adds 18 repairs but also 30 regressions on GeoMMBench, reducing
+the gain. On MedCalc, both 4B and 27B repair 224 errors without a
+regression.
+
+\begin{table}[!htb]
+  \centering\renewcommand{\arraystretch}{1.16}
+  \scriptsize
+  \setlength{\tabcolsep}{0pt}
+  \caption{Qwen3.5 results on the tasks in Table~\ref{tab:scihelix-main-results},
+    which reports 9B. Each block gives initial errors, repairs /
+    regressions, final accuracy and repair rate (\%).}
+  \label{tab:backbone-scale}
+  \input{scihelix-backbone-scale}
+\end{table}
+
+\paragraph{Evidence Limits.}
+At 27B, the evidence limit rises from 4,200 to 8,400 characters for
+the extended plan on 573 SciBench and 1,212 DS-1000 pairs. Holding
+both plans to 4,200 characters in a nine-selector comparison still
+yields gains at all sizes on both benchmarks.
+
+\paragraph{Repair Coverage.}
+On SciAgentGym, 40 repairs at 4B span 11 tasks, compared with 28 on
+six tasks at 27B. Neither size loses an initially correct answer.
+
+\subsection{Transfer Across Solver Families}
+\label{app:solver-family-transfer}
+
+We fix the BGE plan, grader, encoder, routing heads, and MedCalc
+normalization across all 728 tasks. The 4-bit instruction-tuned
+Gemma 4 12B~\cite{gemmateam2026gemma4} uses the seeds from the first
+Qwen3.5-9B repeat. DeepSeek-V4.1-Flash-1017~\cite{deepseek2026flash}
+runs with thinking disabled and no seed specified. All three use
+temperature 0 on GeoMMBench and 0.2 elsewhere.
+
+\paragraph{Answer Review.}
+After inspecting Gemma's errors, we rechecked all three agents'
+replies. We accepted shortened citations that uniquely identified the
+SciBench equation and kept the original DS-1000 code if a revision
+replaced a loaded input with a fixed example. Only Gemma's grades
+changed, with one extra repair on SciBench and one fewer regression
+on DS-1000. Its original gain on both was zero.
+
+\begin{table}[!htb]
+  \centering
+  \caption{One BGE run per task. Each entry gives accuracy before
+    and after SciHelix (\%), followed by repairs / regressions.
+    Table~\ref{tab:size-robustness} reports the gains.}
+
+  \label{tab:gemma-transfer}
+
+  \footnotesize
+  \setlength{\tabcolsep}{0pt}
+  \newcommand{\transfercell}[4]{%
+    \begin{tabular}[t]{@{}c@{}}#1$\to$#2\\(#3/#4)\end{tabular}}
+  \begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}ccc@{}}
+    \toprule
+    Benchmark & Qwen3.5-9B & Gemma 4 12B & DeepSeek Flash \\
+    \midrule
+    SciBench & \transfercell{54.90}{55.88}{1}{0} & \transfercell{61.76}{62.75}{1}{0} & \transfercell{65.69}{69.61}{4}{0} \\[2pt]
+    DS-1000 & \transfercell{35.42}{36.81}{5}{3} & \transfercell{47.22}{47.92}{3}{2} & \transfercell{70.14}{72.92}{5}{1} \\[2pt]
+    MedCalc & \transfercell{37.08}{40.45}{6}{0} & \transfercell{38.76}{42.13}{6}{0} & \transfercell{54.49}{56.74}{4}{0} \\[2pt]
+    GeoMMBench & \transfercell{56.15}{58.46}{7}{1} & \transfercell{60.00}{60.38}{6}{5} & \transfercell{67.69}{68.46}{3}{1} \\[2pt]
+    SciAgentGym & \transfercell{65.91}{70.45}{2}{0} & \transfercell{63.64}{68.18}{2}{0} & \transfercell{77.27}{79.55}{1}{0} \\[2pt]
+    \midrule
+    \textbf{Pooled} & \transfercell{47.80}{50.14}{21}{4} & \transfercell{52.75}{54.26}{18}{7} & \transfercell{65.25}{67.31}{17}{2} \\[2pt]
+
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\paragraph{Shared Repairs.}
+The checks in Table~\ref{tab:gemma-transfer} preserve six shared
+repairs, four on MedCalc and one each on DS-1000 and SciAgentGym.
+On the last task, all three agents fail without the NumPy tool in
+Figure~\ref{fig:documented-handoffs}(c).
+
+\subsection{Evidence Routing in Controlled Workflows}
+\label{app:representation-ablation}
+
+\paragraph{Paired Inputs.}
+To test whether the agent responds to a missing input, we run each
+workflow twice. In one version, a procedure must supply a value to a
+formula. In the other, the task gives the value directly. A joint
+success requires solving the first version and keeping the initial
+plan on the second. We use 81 development workflows from 41 tasks
+and 177 held-out workflows from 60 tasks, excluding training examples
+and related variants from the held-out set.
+
+\paragraph{Partner Ranking.}
+We fix the formula and rank procedures with identical input and output
+roles. Execution determines compatibility. We compare the frozen head
+used for SciBench and DS-1000 augmentation with BGE, averaging within
+tasks and using 20,000 paired task bootstrap draws.
+
+First-choice accuracy on development tasks is 63.4\% for Compatibility
+and 58.5\% for BGE, a difference of $+4.9$ pp ($[-12.2,22.0]$).
+Each held-out set includes an executable but incompatible alternative.
+Here Compatibility succeeds on 62 sets and BGE on 79, a task-averaged
+difference of $-9.44$ pp ($[-18.33,-0.56]$).
+
+\paragraph{Representation Features.}
+For each control, we refit the heads on 578 examples from 148
+training tasks with identical eligibility checks. We mask Semantic
+Scores, remove role signals and directional features, or replace
+the encoder with a fixed random projection while retaining BGE.
+Figure~\ref{fig:role-ablation} distinguishes two errors. Without Role
+Scores, the agent solves 51 workflows with an input missing but adds
+evidence unnecessarily on 33 of these when given the input. Without
+Semantic Scores, 64 of 77 additions fail when an input is missing.
+
+We average joint success within tasks and resample tasks 20,000 times.
+The 95\% intervals for the drops without Role Scores and Semantic Scores
+are $[8.5,47.6]$ and $[19.5,50.0]$ pp, respectively. With BGE fixed,
+the random projection gains 6.1 pp over the pretrained encoder
+(95\% interval $[-4.9,18.3]$).
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\columnwidth]{scihelix-role-ablation-column.pdf}
+  \caption{Representation controls on 81 workflows from 41 tasks.
+    (a) Decisions with an input missing. (b) Joint successes across
+    both input conditions. Changes relative to Full average over
+    tasks, with pointwise 95\% paired bootstrap intervals.}
+  \label{fig:role-ablation}
+\end{figure}
+
+\paragraph{Routing With and Without the Input.}
+With all features present, the refitted heads reproduce all 162
+development decisions. Bypassing Necessity leads to 19 unnecessary
+additions and reduces joint successes from 40 to 27. Bypassing
+Sufficiency or switching to BGE changes decisions only when the input
+is missing, yielding 42 and 47 joint successes, respectively.
+
+\begin{samepage}
+We freeze the refitted heads for the paired test on held-out workflows
+in Table~\ref{tab:held-input-control}. Each pair shares the raw data,
+formula, and ordered list of two to seven procedures, each differing
+from the formula in source, domain, and type. We grade by execution
+and resample the 60 formula--procedure combinations 20,000 times to
+obtain paired intervals.
+\end{samepage}
+
+\input{scihelix-input-control}
+
+When we supply the input, every variant solves every case.
+Table~\ref{tab:held-input-control} shows why the decision to add
+evidence still matters. Role Scores prevent 62 unnecessary additions
+but reduce successes from 66 to 34 when the input is missing.
+Necessity, in contrast, prevents 82 unnecessary additions without
+changing any choice on missing inputs.
+
+\paragraph{Supervision for Each Head.}
+We first refit the three heads for 36 epochs on 2,210 records
+from 296 tasks. In the upper block of Table~\ref{tab:decision-supervision},
+One Head removes the supervision for the head in that row.
+Linked Labels removes only labels traceable to saved solver replies
+(1,205 for Sufficiency and 36 for Necessity), leaving Compatibility
+supervision intact. All variants classify three of six DS-1000 cases correctly.
+Sufficiency labels improve accuracy from 11/26 to 13/26 on SciBench. All classify the 24
+Necessity cases correctly, but omitting its labels nearly doubles
+the mean squared error of its probabilities.
+
+\begingroup
+\widowpenalty=10000
+\paragraph{Does Supervision Change the Answer?}
+We remove the Compatibility classification and ranking losses, keeping
+initialization, data, optimizer, seed, and other losses fixed.
+We test both the 36-epoch refit and the 60-step update on 2,417 records.
+Bypassing screening, we execute the top procedure with the formula and
+grade the result. Each set includes a passing and a failing choice.
+On held-out sets, 16 choices change after 36 epochs, with five gains
+offset~by~five~losses. After 60 steps, four of twelve changed choices
+affect the grade, all losses.\par
+\endgroup
+
+\begin{table}[!htb]
+  \centering\footnotesize\setlength{\tabcolsep}{1pt}
+  \caption{Development scores by head (top) and correct final
+    answers with and without Compatibility supervision (bottom).
+    The last column splits the cases where the grades differ.}
+  \label{tab:decision-supervision}
+  \begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    & & & \multicolumn{2}{c}{Supervision Omitted} \\
+    \cmidrule(l){4-5}
+    Head & Metric & Full & One Head & Linked Labels \\
+    \midrule
+    Sufficiency & Correct $\uparrow$ & 16/32 & 14/32 & 14/32 \\
+    Necessity & Brier Score $\downarrow$ & 0.0220 & 0.0433 & 0.0281 \\
+    Compatibility & Top-1 $\uparrow$ & 49/81 & 45/81 & 50/81 \\
+    \midrule
+    Update & Split & With & Without & \shortstack[r]{Only With /\\Only Without} \\
+    \midrule
+    36 Epochs & Development & 49/81 & 45/81 & 6 / 2 \\
+              & Held-Out & 64/177 & 64/177 & 5 / 5 \\
+    \addlinespace[2pt]
+    60 Steps & Development & 51/81 & 48/81 & 3 / 0 \\
+             & Held-Out & 62/177 & 66/177 & 0 / 4 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\section{Controlled Case Studies}
+\label{app:case-studies}
+
+Figure~\ref{fig:documented-handoffs} traces inputs across resources.
+Table~\ref{tab:case-handoff-controls} varies the resource, execution, or
+submission with Qwen3.5-4B in the first three rows and Qwen3.5-9B in the
+last two. All five cases cross sources and domains, while SciBench,
+MedCalc, and GeoMMBench also cross types.
+
+\begin{table}[!ht]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{1pt}\renewcommand{\arraystretch}{1.12}
+  \caption{Agent outputs under single changes to the plan or
+    its execution. MedCalc reports correct answers across 11
+    development cases.}
+  \label{tab:case-handoff-controls}
+  \label{tab:heterogeneity-attribution}
+  \begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}lrr@{}}
+    \toprule
+    Benchmark & Intervention & Full & Control \\
+    \midrule
+    \shortstack[l]{SciBench\\\scriptsize Solar Flux}
+      & Skip Run Plan & $19.68\,\mathrm{m}^2$ & $3{,}300.3\,\mathrm{m}^2$ \\[2pt]
+    \shortstack[l]{DS-1000\\\scriptsize Row-Aligned Values}
+      & Use Extract & Pass & Assertion Error \\[2pt]
+    \shortstack[l]{MedCalc\\\scriptsize Height In Inches}
+      & Model Reply & 10/11 & 3/11 \\[2pt]
+    \shortstack[l]{GeoMMBench\\\scriptsize Stereo Depth}
+      & Drop Resource & Choice C & Choice A \\[2pt]
+    \shortstack[l]{SciAgentGym\\\scriptsize Gram Matrix}
+      & Replace Tool & $9.543\,\text{\AA}$ & $5.774\,\text{\AA}$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\paragraph{DS-1000.}
+Task 506 asks the agent to filter values while returning one output
+per row. The pandas reference explains how to filter, but the result
+must still align with the original rows. NumPy's \texttt{where}
+preserves that alignment by inserting missing values. Replacing it
+with \texttt{extract} drops unmatched rows, so the program fails the
+tests.
+
+\paragraph{MedCalc.}
+A unit reference supplies height in inches to an ideal body weight
+calculator. Holding the calculation fixed across 11 development runs,
+we compare the checked value with the model reply. Submit Result
+preserves all three original successes and adds seven more.
+
+\newpage
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\columnwidth]{scihelix-documented-handoffs.pdf}
+  \caption{Three calculations that depend on a second resource.
+    Arrows trace the supplied value through each calculation.}
+  \label{fig:documented-handoffs}
+\end{figure}
+
+\newpage
+\vspace*{0pt}
+\paragraph{SciBench.}
+In Figure~\ref{fig:documented-handoffs}(a), Run Plan converts solar
+flux to $333.33\,\mathrm{W/m^2}$. The reservoir temperatures imply
+a Carnot efficiency of $1-298/352.65$, giving a collector area of
+$19.36\,\mathrm{m}^2$. The agent submits $19.68\,\mathrm{m}^2$,
+which passes the benchmark grader. Without the conversion step,
+the estimate fails even though the agent still sees the reference.
+
+\vspace{\baselineskip}
+\paragraph{GeoMMBench.}
+Figure~\ref{fig:documented-handoffs}(b) complements the radar example in
+Figure~\ref{fig:repair-evidence}(b) with a stereo task. A geodetic formula
+converts stereo depth to elevation. Removing either resource causes an
+error, but the stereo method alone succeeds when given the relation to the
+datum. With the answer format fixed, the pair succeeds without a separate
+tool result.
+
+\vspace{\baselineskip}
+\paragraph{SciAgentGym.}
+In Figure~\ref{fig:documented-handoffs}(c), NumPy inverts the
+crystallography tool's Gram matrix to compute the spacing between $(111)$
+planes. Assuming orthogonal axes underestimates the spacing in this
+rhombohedral cell, and neither retrying the original plan nor removing the
+tool yields the correct answer.
